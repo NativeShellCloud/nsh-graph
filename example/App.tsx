@@ -10,26 +10,55 @@ import {
 } from "nsh-graph";
 import { filmGraph, loadNeighbors, type Props } from "./data";
 
-function Button(props: { label: string; onPress: () => void; active?: boolean; testID?: string }) {
+/** An action: it does something and keeps no state. */
+function Button(props: { label: string; onPress: () => void; testID?: string }) {
   return (
     <View
       role="button"
       testID={props.testID}
-      accessibilityState={{ selected: !!props.active }}
       onPress={props.onPress}
-      class={`rounded-md px-3 py-1.5 ${props.active ? "bg-primary" : "bg-secondary hover:bg-accent active:bg-accent"}`}
+      class="rounded-md border border-border bg-background px-2.5 py-1 hover:bg-accent active:bg-accent"
     >
-      <Text class={`text-sm ${props.active ? "text-primary-foreground" : "text-secondary-foreground"}`}>{props.label}</Text>
+      <Text class="text-sm text-foreground">{props.label}</Text>
     </View>
   );
 }
 
-function Segmented<T extends string>(props: { value: T; options: readonly T[]; onChange: (v: T) => void }) {
+/** An option that is on or off by itself. */
+function Toggle(props: { label: string; on: boolean; onPress: () => void; testID?: string }) {
   return (
-    <View class="flex-row gap-1">
-      <Each of={[...props.options]}>
-        {(o) => <Button label={o()} active={props.value === o()} onPress={() => props.onChange(o())} testID={`opt-${o()}`} />}
-      </Each>
+    <View
+      role="button"
+      testID={props.testID}
+      accessibilityState={{ selected: props.on }}
+      onPress={props.onPress}
+      class={`rounded-md border px-2.5 py-1 ${props.on ? "border-primary bg-accent" : "border-border bg-background hover:bg-accent"}`}
+    >
+      <Text class={`text-sm ${props.on ? "font-medium text-accent-foreground" : "text-muted-foreground"}`}>{props.label}</Text>
+    </View>
+  );
+}
+
+/** One choice of a few, all in view: the picked one is raised on the track. */
+function Segmented<T extends string>(props: { label: string; value: T; options: readonly T[]; onChange: (v: T) => void }) {
+  return (
+    <View class="flex-row items-center gap-2">
+      <Text class="text-xs text-muted-foreground">{props.label}</Text>
+      <View class="flex-row gap-0.5 rounded-md bg-muted p-0.5" accessibilityLabel={props.label}>
+        <Each of={[...props.options]}>
+          {(o) => (
+            <View
+              role="button"
+              testID={`opt-${o()}`}
+              accessibilityState={{ selected: props.value === o() }}
+              onPress={() => props.onChange(o())}
+              class={`rounded px-2.5 py-1 ${props.value === o() ? "bg-background shadow-sm" : "hover:bg-accent"}`}
+            >
+              <Text class={`text-sm ${props.value === o() ? "font-medium text-foreground" : "text-muted-foreground"}`}>{o()}</Text>
+            </View>
+          )}
+        </Each>
+      </View>
     </View>
   );
 }
@@ -102,16 +131,15 @@ function App() {
       <View class="gap-2 border-b border-border px-4 py-3">
         <Row>
           <Text class="text-base font-semibold text-foreground mr-2">nsh-graph</Text>
-          <Segmented value={layout()} options={["force", "hierarchical", "circular", "grid"] as const} onChange={layout.set} />
+          <Segmented label="Layout" value={layout()} options={["force", "hierarchical", "circular", "grid"] as const} onChange={layout.set} />
+          <Segmented label="Color by" value={colorBy()} options={["category", "group"] as const} onChange={colorBy.set} />
+          <Segmented label="Captions" value={labelMode()} options={["auto", "always", "never"] as const} onChange={labelMode.set} />
         </Row>
         <Row>
-          <Segmented value={colorBy()} options={["category", "group"] as const} onChange={colorBy.set} />
-          <Segmented value={labelMode()} options={["auto", "always", "never"] as const} onChange={labelMode.set} />
-          <Button label="Edge labels" active={edgeLabels()} onPress={() => edgeLabels.update((v) => !v)} testID="edge-labels" />
-          <Button label="Hulls" active={hulls()} onPress={() => hulls.update((v) => !v)} />
-          <Button label="Sticky drag" active={sticky()} onPress={() => sticky.update((v) => !v)} />
-        </Row>
-        <Row>
+          <Toggle label="Edge labels" on={edgeLabels()} onPress={() => edgeLabels.update((v) => !v)} testID="edge-labels" />
+          <Toggle label="Hulls" on={hulls()} onPress={() => hulls.update((v) => !v)} />
+          <Toggle label="Sticky drag" on={sticky()} onPress={() => sticky.update((v) => !v)} />
+          <View class="mx-1 bg-border" style={{ width: 1, height: 18 }} />
           <Button label="Fit" onPress={() => graph.fit()} testID="fit" />
           <Button label="Zoom in" onPress={() => graph.zoomIn()} />
           <Button label="Zoom out" onPress={() => graph.zoomOut()} />
@@ -170,9 +198,9 @@ function App() {
                 <Row>
                   <Each of={graph.groups()} key={(g) => g.id}>
                     {(g) => (
-                      <Button
+                      <Toggle
                         label={`${g().label} · ${g().nodes.length}`}
-                        active={g().collapsed}
+                        on={g().collapsed}
                         onPress={() => graph.toggleGroup(g().id)}
                         testID={`group-${g().id}`}
                       />

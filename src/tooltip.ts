@@ -3,6 +3,7 @@
  * from NSH: `GraphTooltip` draws it.
  */
 import type { GraphEngine } from "./engine";
+import { graphLabels } from "./labels";
 import { OTHER } from "./palette";
 import type { HitTarget } from "./types";
 
@@ -21,13 +22,9 @@ export interface TooltipInfo {
   swatch: string | null;
 }
 
-/** "1 member", "3 members". */
-function counted(n: number, noun: string): string {
-  return `${n} ${noun}${n === 1 ? "" : "s"}`;
-}
-
 /** What the built-in tooltip shows for `target`, as `engine` draws it with `palette`. */
 export function tooltipInfo(engine: GraphEngine, target: TooltipTarget, palette: readonly string[], other = OTHER): TooltipInfo {
+  const words = graphLabels();
   const fill = (drawn: number) => (drawn >= 0 ? (engine.nodeColors(palette, other).fills[drawn] ?? null) : null);
   // A node of the data by its caption; an end of a bundle as drawn (a collapsed group by its label).
   const caption = (id: string) => engine.node(id)?.caption ?? id;
@@ -40,29 +37,29 @@ export function tooltipInfo(engine: GraphEngine, target: TooltipTarget, palette:
       const n = target.node;
       const group = n.group !== undefined ? engine.groupLabel(n.group) : "";
       return {
-        kicker: [n.category ?? "", group].filter(Boolean).join(" · ") || "Node",
+        kicker: [n.category ?? "", group].filter(Boolean).join(" · ") || words.node,
         title: n.caption ?? n.id,
-        detail: counted(engine.degree(n.id), "relationship"),
+        detail: words.relationshipCount(engine.degree(n.id)),
         swatch: fill(engine.drawnIndex(n.id)),
       };
     }
     case "group":
       return {
-        kicker: "Group",
+        kicker: words.group,
         title: target.group.label,
-        detail: counted(target.group.nodes.length, "member"),
+        detail: words.memberCount(target.group.nodes.length),
         swatch: fill(engine.drawnIndex(engine.superId(target.group.id))),
       };
     case "edge": {
       const e = target.edge;
-      return { kicker: "Relationship", title: e.caption ?? "Edge", detail: `${caption(e.from)} → ${caption(e.to)}`, swatch: null };
+      return { kicker: words.relationship, title: e.caption ?? words.edge, detail: `${caption(e.from)} → ${caption(e.to)}`, swatch: null };
     }
     case "bundle": {
       const first = target.edges[0];
       const types = [...new Set(target.edges.map((e) => e.caption).filter((c): c is string => !!c))];
       return {
-        kicker: types.length > 0 && types.length <= 3 ? types.join(", ") : "Relationships",
-        title: counted(target.edges.length, "relationship"),
+        kicker: types.length > 0 && types.length <= 3 ? types.join(", ") : words.relationships,
+        title: words.relationshipCount(target.edges.length),
         detail: first ? `${drawnCaption(first.from)} → ${drawnCaption(first.to)}` : "",
         swatch: null,
       };

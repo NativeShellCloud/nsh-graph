@@ -2,13 +2,18 @@
  * `<GraphLegend>`: the categories (or groups) a `GraphView` shows, with their colors and counts, so node
  * color never carries meaning alone.
  */
-import { computed, effect, signal, Text, View, type StyleProp, type ViewStyle } from "nsh";
+import { computed, effect, signal, Text, token, View, type StyleProp, type TextStyle, type Tokens, type ViewStyle } from "nsh";
 import type { GraphController } from "./controller";
+import { graphLabels } from "./labels";
+import { touchSlop } from "./theme";
+
+/** About how tall the "+N more" toggle is: one `text-xs` line and its padding. */
+const TOGGLE_HEIGHT = 20;
 
 export interface GraphLegendProps {
   /** The controller of the `GraphView` to describe. */
   controller: GraphController;
-  /** What nodes without a category are called. Default "Other". */
+  /** What nodes without a category are called. Default: `setGraphLabels`'s `other` ("Other"). */
   emptyLabel?: string;
   /** Show node counts. Default true. */
   counts?: boolean;
@@ -18,6 +23,16 @@ export interface GraphLegendProps {
   maxItems?: number;
   style?: StyleProp<ViewStyle>;
   class?: string;
+  /** An entry: its swatch, label and count. */
+  itemClass?: string;
+  itemStyle?: StyleProp<ViewStyle>;
+  /** An entry's color dot; its color stays the nodes'. */
+  swatchClass?: string;
+  swatchStyle?: StyleProp<ViewStyle>;
+  labelClass?: string;
+  labelStyle?: StyleProp<TextStyle>;
+  countClass?: string;
+  countStyle?: StyleProp<TextStyle>;
 }
 
 export function GraphLegend(props: GraphLegendProps) {
@@ -31,6 +46,8 @@ export function GraphLegend(props: GraphLegendProps) {
     }
   });
 
+  const nameOf = (key: string) => key || (props.emptyLabel ?? graphLabels().other);
+
   const limit = computed(() => Math.max(0, props.maxItems ?? 0));
   const hiddenCount = computed(() => {
     const cap = limit();
@@ -42,10 +59,12 @@ export function GraphLegend(props: GraphLegendProps) {
     return hiddenCount() > 0 && !expanded() ? entries.slice(0, limit()) : entries;
   });
 
+  const slop = () => touchSlop((name) => token(name as keyof Tokens), TOGGLE_HEIGHT);
+
   return (
     <View
       role="list"
-      accessibilityLabel="Legend"
+      accessibilityLabel={graphLabels().legend}
       style={[
         {
           flexDirection: (props.direction ?? "row") === "row" ? "row" : "column",
@@ -67,12 +86,18 @@ export function GraphLegend(props: GraphLegendProps) {
       >
         {(entry) => (
           <View
-            style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
-            accessibilityLabel={`${entry().key || (props.emptyLabel ?? "Other")}: ${entry().count}`}
+            class={props.itemClass}
+            style={[{ flexDirection: "row", alignItems: "center", gap: 6 }, props.itemStyle]}
+            accessibilityLabel={`${nameOf(entry().key)}: ${entry().count}`}
           >
-            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: entry().color }} />
-            <Text class="text-sm text-foreground">{entry().key || (props.emptyLabel ?? "Other")}</Text>
-            {(props.counts ?? true) ? <Text class="text-sm text-muted-foreground">{entry().count}</Text> : null}
+            <View
+              class={props.swatchClass}
+              style={[{ width: 10, height: 10, borderRadius: 5 }, props.swatchStyle, { backgroundColor: entry().color }]}
+            />
+            <Text class={`text-sm text-foreground ${props.labelClass ?? ""}`} style={props.labelStyle}>{nameOf(entry().key)}</Text>
+            {(props.counts ?? true) ? (
+              <Text class={`text-sm text-muted-foreground ${props.countClass ?? ""}`} style={props.countStyle}>{entry().count}</Text>
+            ) : null}
           </View>
         )}
       </Each>
@@ -81,11 +106,12 @@ export function GraphLegend(props: GraphLegendProps) {
           role="button"
           testID="legend-toggle"
           accessibilityState={{ expanded: expanded() }}
+          hitSlop={{ top: slop(), bottom: slop(), left: 4, right: 4 }}
           onPress={() => expanded.update((v) => !v)}
           class="rounded-md bg-secondary hover:bg-accent active:bg-accent px-2 py-0.5"
         >
           <Text class="text-xs text-muted-foreground">
-            {expanded() ? "Show less" : `+${hiddenCount()} more`}
+            {expanded() ? graphLabels().showLess : graphLabels().showMore(hiddenCount())}
           </Text>
         </View>
       </If>

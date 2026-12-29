@@ -1,5 +1,5 @@
 import { expect, open, test, type App } from "nsh/test";
-import { keyboardHint } from "../src/GraphView";
+import { DEFAULT_LABELS } from "../src/labels";
 
 test("a tap on a node selects it; presses outside the canvas leave it", async () => {
   const app = await open("./fixtures/Tap.tsx");
@@ -82,9 +82,9 @@ test("Shift + arrow keys add the next node, Ctrl/⌘ + A selects every node, Esc
 });
 
 test("the keyboard hint offers Shift only when several nodes can be selected (#32)", () => {
-  expect(keyboardHint(true)).toContain("Shift adds them to the selection");
-  expect(keyboardHint(false)).not.toContain("Shift");
-  expect(keyboardHint(false)).toContain("Arrow keys move between nodes");
+  expect(DEFAULT_LABELS.keyboardHint(true)).toContain("Shift adds them to the selection");
+  expect(DEFAULT_LABELS.keyboardHint(false)).not.toContain("Shift");
+  expect(DEFAULT_LABELS.keyboardHint(false)).toContain("Arrow keys move between nodes");
 });
 
 test("clicking the canvas focuses it for keyboard navigation, and Alt/Mod chords do not trigger single-key actions", async () => {
