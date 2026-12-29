@@ -4,7 +4,7 @@
   "author": "JetSquirrel",
   "description": "An nshm: install with nsh add nsh-graph. An interactive network graph view for Native Shell: force-directed, hierarchical, circular and grid layouts on a native canvas, with pan, zoom, multi-select, pinning and keyboard navigation, and an opt-in Rust backend for large graphs.",
   "category": "component",
-  "source": "https://github.com/JetSquirrel/nsh-graph",
-  "website": "https://jetsquirrel.github.io/nsh-graph/",
+  "source": "https://github.com/NativeShellCloud/nsh-graph",
+  "website": "https://nativeshellcloud.github.io/nsh-graph/",
   "publishedAt": "2026-11-18T00:00:00Z"
 }
