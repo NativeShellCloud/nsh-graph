@@ -6,12 +6,44 @@
 <title>nsh-graph · interactive network graphs for Native Shell</title>
 <meta name="description" content="An interactive network graph view for Native Shell (NSH), shipped as an nshm: a TSX component with an opt-in Rust backend for large graphs. Force-directed, hierarchical, circular and grid layouts on a native canvas, on iOS, Android, desktop and the web.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="nsh-graph">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nativeshellcloud.github.io/nsh-graph/">
+<meta property="og:site_name" content="nsh-graph">
+<meta property="og:url" content="https://nativeshellcloud.github.io/nsh-graph/">
+<meta property="og:title" content="nsh-graph · interactive network graphs for Native Shell">
 <meta property="og:description" content="Interactive network graphs for Native Shell: one nshm, every platform.">
-<meta property="og:image" content="assets/og.png">
+<meta property="og:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nsh-graph · interactive network graphs for Native Shell">
+<meta name="twitter:description" content="Interactive network graphs for Native Shell: one nshm, every platform.">
+<meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
+<meta name="twitter:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 9L23 12L14 24Z' stroke='%23898781' stroke-width='2' fill='none'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%232a78d6'/%3E%3Ccircle cx='23' cy='12' r='5' fill='%23eb6834'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%231baf7a'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "nsh-graph",
+  "version": "0.8.0",
+  "description": "An interactive network graph view for Native Shell (NSH): a TSX component with an opt-in Rust backend for large graphs.",
+  "url": "https://nativeshellcloud.github.io/nsh-graph/",
+  "codeRepository": "https://github.com/NativeShellCloud/nsh-graph",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "programmingLanguage": ["TypeScript", "Rust"],
+  "runtimePlatform": "Native Shell (NSH)",
+  "image": "https://nativeshellcloud.github.io/nsh-graph/assets/og.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Native Shell Cloud",
+    "url": "https://nativeshell.cloud/"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #fbfaf8;
@@ -24,7 +56,7 @@
     --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100;
     --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #e34948;
     --code-bg: #f3f1ed;
-    --tok-k: #6250d6; --tok-s: #008300; --tok-c: #8a867e; --tok-t: #2a78d6;
+    --tok-k: #6250d6; --tok-s: #008300; --tok-c: #6b6760; --tok-t: #2a78d6;
     --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -12px rgb(0 0 0 / .14);
     --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -41,7 +73,7 @@
       --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
       --c5: #d55181; --c6: #0ca30c; --c7: #9085e9; --c8: #e66767;
       --code-bg: #1b1b19;
-      --tok-k: #a99ff0; --tok-s: #6fcf7a; --tok-c: #7c7972; --tok-t: #6aa8f0;
+      --tok-k: #a99ff0; --tok-s: #6fcf7a; --tok-c: #938f88; --tok-t: #6aa8f0;
       --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -16px rgb(0 0 0 / .6);
     }
   }
@@ -53,8 +85,15 @@
   }
   a { color: var(--c1); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; border-radius: 4px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 100;
+    padding: 8px 14px; border-radius: 8px;
+    background: var(--text); color: var(--bg); font-size: 14px; font-weight: 550;
+  }
+  .skip-link:focus { top: 12px; text-decoration: none; }
   code, pre { font-family: var(--mono); font-size: 0.875em; }
-  :not(pre) > code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; }
+  :not(pre) > code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; overflow-wrap: break-word; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* nav */
@@ -65,7 +104,7 @@
     border-bottom: 1px solid var(--border);
   }
   header.nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); letter-spacing: -.01em; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); letter-spacing: -.01em; white-space: nowrap; }
   .brand:hover { text-decoration: none; }
   .brand svg { width: 22px; height: 22px; }
   header.nav nav { display: flex; gap: 20px; margin-left: auto; font-size: 14px; }
@@ -115,19 +154,33 @@
     background: var(--surface); box-shadow: var(--shadow);
   }
   .window-bar {
-    display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px;
+    display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 14px;
     border-bottom: 1px solid var(--border); background: var(--surface-2); font-size: 13px; color: var(--muted);
   }
-  .dots { display: flex; gap: 6px; }
+  .dots { display: flex; gap: 6px; flex-shrink: 0; }
   .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); display: block; }
-  .window-bar .title { flex: 1; text-align: center; font-family: var(--mono); font-size: 12px; }
-  .window-bar a { font-size: 13px; }
+  .window-bar .title {
+    flex: 1; min-width: 0; text-align: center; font-family: var(--mono); font-size: 12px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .window-bar a { font-size: 13px; white-space: nowrap; flex-shrink: 0; }
   .frame { position: relative; height: min(720px, 80vh); min-height: 480px; }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   .frame .loading {
     position: absolute; inset: 0; display: grid; place-items: center;
     color: var(--muted); font-size: 14px;
   }
+  .frame .loading[hidden], .demo-fallback[hidden] { display: none; }
+  .demo-fallback {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 14px; padding: 28px 24px 20px; text-align: center; background: var(--surface); overflow: hidden;
+  }
+  .demo-fallback img {
+    max-width: min(100%, 760px); max-height: 70%; width: auto; height: auto;
+    border: 1px solid var(--border); border-radius: 8px; object-fit: contain;
+  }
+  .demo-fallback p { margin: 0; color: var(--muted); font-size: 14px; max-width: 38em; }
+  .demo-fallback .cta { justify-content: center; }
   .hint { margin: 14px 2px 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
   kbd {
     font: 12px var(--mono); padding: 1px 6px; border-radius: 4px;
@@ -135,13 +188,13 @@
   }
 
   /* sections */
-  section { padding: 88px 0 0; }
+  section { padding: 88px 0 0; scroll-margin-top: 72px; }
   h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 12px; }
   .sub { color: var(--muted); max-width: 40em; margin: 0 0 36px; font-size: 17px; }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; min-width: 0;
   }
   .card h3 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -.01em; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -150,11 +203,19 @@
   .swatches i { flex: 1; height: 18px; border-radius: 4px; display: block; }
 
   /* code */
-  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+  .split > * { min-width: 0; }
+  .code-wrap { position: relative; min-width: 0; }
   pre {
-    margin: 0; padding: 20px 22px; background: var(--code-bg); border: 1px solid var(--border);
+    margin: 0; padding: 20px 68px 20px 22px; background: var(--code-bg); border: 1px solid var(--border);
     border-radius: 12px; overflow-x: auto; line-height: 1.65;
   }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    border-radius: 6px; font: 12px var(--sans); padding: 4px 9px; cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--edge); }
   .k { color: var(--tok-k); } .s { color: var(--tok-s); } .c { color: var(--tok-c); } .t { color: var(--tok-t); }
   ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   ul.points li { padding-left: 22px; position: relative; color: var(--muted); }
@@ -169,7 +230,10 @@
   ul.points li:nth-child(5)::before { background: var(--c7); }
 
   /* benchmark */
-  .bench { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bench > * { min-width: 0; }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  .table-wrap table { margin-top: 0; }
   .bars { display: grid; gap: 14px; margin-top: 18px; }
   .bar-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; font-size: 14px; }
   .bar-row .lbl { color: var(--muted); white-space: nowrap; }
@@ -200,8 +264,8 @@
   .compare { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .compare table { margin: 0; min-width: 760px; }
   .compare th, .compare td { padding: 12px 16px; }
-  .compare tr:last-child td { border-bottom: 0; }
-  .compare td:first-child { color: var(--muted); }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .compare tbody th { color: var(--muted); font-weight: 400; font-size: 14px; }
   .compare th:nth-child(2), .compare td:nth-child(2) { background: color-mix(in srgb, var(--c1) 7%, transparent); color: var(--text); font-weight: 550; }
   .y { color: var(--c6); } .n { color: var(--muted); }
 
@@ -212,24 +276,31 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr; }
-    .split, .bench { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split, .bench { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
+    header.nav .wrap { gap: 12px; }
+    header.nav nav { gap: 14px; }
     header.nav nav a.opt { display: none; }
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-top: 48px; }
-    .install { width: 100%; justify-content: space-between; overflow: hidden; }
+    .install { width: 100%; justify-content: space-between; overflow: hidden; font-size: 13px; }
     .bar-row { grid-template-columns: 112px 1fr; font-size: 13px; }
     .bar-row .lbl { white-space: normal; line-height: 1.25; }
     section { padding-top: 64px; }
     .frame { min-height: 520px; height: 75vh; }
+    pre { padding: 16px 60px 16px 16px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -237,7 +308,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9L23 12L14 24Z" stroke="var(--edge)" stroke-width="2" fill="none"/><circle cx="9" cy="9" r="5" fill="var(--c1)"/><circle cx="23" cy="12" r="5" fill="var(--c2)"/><circle cx="14" cy="24" r="5" fill="var(--c3)"/></svg>
       nsh-graph
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="#features" class="opt">Features</a>
       <a href="#performance" class="opt">Performance</a>
       <a href="gallery/">Gallery</a>
@@ -247,7 +318,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <svg class="hero-bg" id="hero-bg" aria-hidden="true"></svg>
     <div class="wrap">
@@ -261,7 +332,7 @@
       <div class="cta">
         <a class="btn primary" href="demo/">Open the live demo →</a>
         <a class="btn" href="gallery/">Dataset gallery</a>
-        <span class="install"><span><b>nsh add</b> nsh-graph</span><button type="button" data-copy="nsh add nsh-graph">Copy</button></span>
+        <span class="install"><span><b>nsh add</b> nsh-graph</span><button type="button" data-copy="nsh add nsh-graph" aria-label="Copy install command">Copy</button></span>
       </div>
       <div class="platforms" aria-label="Platforms">
         <span>iOS</span><span>Android</span><span>macOS</span><span>Windows</span><span>Linux</span><span>GPUI</span><span>Web</span>
@@ -270,13 +341,21 @@
       <div class="demo">
         <div class="window">
           <div class="window-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="title">example/App.tsx · running on NSH's web runtime</div>
-            <a href="demo/" target="_blank" rel="noopener">Full screen ↗</a>
+            <a href="demo/" target="_blank" rel="noopener noreferrer">Full screen ↗</a>
           </div>
           <div class="frame">
-            <div class="loading">Loading the NSH runtime…</div>
-            <iframe src="demo/" title="nsh-graph live demo" allow="clipboard-write"></iframe>
+            <div class="loading" id="demo-loading" role="status" aria-live="polite">Loading the NSH runtime…</div>
+            <iframe id="demo-frame" src="demo/" title="nsh-graph live demo" allow="clipboard-write"></iframe>
+            <div class="demo-fallback" id="demo-fallback" hidden>
+              <p>The embedded web demo could not be loaded here. Open the standalone demo directly or explore the documentation.</p>
+              <div class="cta">
+                <a class="btn primary" href="demo/">Open live demo →</a>
+                <a class="btn" href="docs/">Read the docs</a>
+              </div>
+              <img src="assets/og.png" width="1200" height="630" decoding="async" alt="Preview of the nsh-graph interactive demo app">
+            </div>
           </div>
         </div>
         <div class="hint">
@@ -342,7 +421,8 @@
           <li><b>Accessible.</b> Keyboard walk, a screen-reader label and Reduce Motion support.</li>
         </ul>
       </div>
-      <pre><code><span class="k">import</span> { mount, signal } <span class="k">from</span> <span class="s">"nsh"</span>;
+      <div class="code-wrap">
+        <pre tabindex="0"><code><span class="k">import</span> { mount, signal } <span class="k">from</span> <span class="s">"nsh"</span>;
 <span class="k">import</span> { GraphView, GraphLegend, createGraphController,
          mergeGraphData } <span class="k">from</span> <span class="s">"nsh-graph"</span>;
 
@@ -371,6 +451,8 @@
 }
 
 <span class="t">mount</span>(App);</code></pre>
+        <button class="copy-btn" type="button" aria-label="Copy example code">Copy</button>
+      </div>
     </div>
   </section>
 
@@ -395,16 +477,18 @@
         <div class="card">
           <h3 style="margin-top:0">JS time per frame</h3>
           <p>Measured headless on QuickJS with <code>nsh test example</code>.</p>
-          <table>
-            <thead><tr><th>Graph</th><th class="num">Tick</th><th class="num">Draw</th><th class="num">Settles</th></tr></thead>
-            <tbody>
-              <tr><td>Karate club · 34 / 78</td><td class="num">0.7 ms</td><td class="num">1 ms</td><td class="num">0.2 s</td></tr>
-              <tr><td>Les Misérables · 77 / 254</td><td class="num">2.1 ms</td><td class="num">2.6 ms</td><td class="num">0.5 s</td></tr>
-              <tr><td>Flare imports · 220 / 764</td><td class="num">7 ms</td><td class="num">4 ms</td><td class="num">1.9 s</td></tr>
-              <tr><td>Star · 301 / 300</td><td class="num">10 ms</td><td class="num">5 ms</td><td class="num">2.8 s</td></tr>
-              <tr><td>Scale-free · 1500 / 2997</td><td class="num">42 ms</td><td class="num">8 ms</td><td class="num">12 s</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Graph</th><th scope="col" class="num">Tick</th><th scope="col" class="num">Draw</th><th scope="col" class="num">Settles</th></tr></thead>
+              <tbody>
+                <tr><td>Karate club · 34 / 78</td><td class="num">0.7 ms</td><td class="num">1 ms</td><td class="num">0.2 s</td></tr>
+                <tr><td>Les Misérables · 77 / 254</td><td class="num">2.1 ms</td><td class="num">2.6 ms</td><td class="num">0.5 s</td></tr>
+                <tr><td>Flare imports · 220 / 764</td><td class="num">7 ms</td><td class="num">4 ms</td><td class="num">1.9 s</td></tr>
+                <tr><td>Star · 301 / 300</td><td class="num">10 ms</td><td class="num">5 ms</td><td class="num">2.8 s</td></tr>
+                <tr><td>Scale-free · 1500 / 2997</td><td class="num">42 ms</td><td class="num">8 ms</td><td class="num">12 s</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p class="note">A live force layout stays smooth up to a few hundred nodes. Past that, use the Rust backend, a static layout or starting positions.</p>
         </div>
       </div>
@@ -421,7 +505,7 @@
         <span>Islands</span><span>Multi-edges &amp; loops</span><span>CJK / RTL / emoji captions</span><span>Malformed data</span><span>Empty</span>
       </div>
       <a class="gallery-shot" href="gallery/">
-        <img src="assets/gallery.png" width="2400" height="1520" loading="lazy" alt="The nsh-graph gallery showing Zachary's karate club in a force layout, split into two colored factions">
+        <img src="assets/gallery.png" width="2400" height="1520" loading="lazy" decoding="async" alt="The nsh-graph gallery showing Zachary's karate club in a force layout, split into two colored factions">
       </a>
       <p class="hint" style="margin-top:16px"><a href="gallery/">Open the live gallery →</a></p>
     </div>
@@ -433,13 +517,13 @@
       <p class="sub">Browser libraries need a DOM, so none of them load inside NSH. nsh-graph is built for it.</p>
       <div class="compare">
         <table>
-          <thead><tr><th></th><th>nsh-graph</th><th>Cytoscape.js</th><th>sigma.js</th><th>AntV G6</th><th>d3-force</th></tr></thead>
+          <thead><tr><th scope="col">Capability</th><th scope="col">nsh-graph</th><th scope="col">Cytoscape.js</th><th scope="col">sigma.js</th><th scope="col">AntV G6</th><th scope="col">d3-force</th></tr></thead>
           <tbody>
-            <tr><td>Runs inside NSH</td><td><span class="y">✓</span> iOS · Android · desktop · web</td><td class="n">✕ fails to load</td><td class="n">✕ WebGL / DOM</td><td class="n">✕ DOM</td><td><span class="y">✓</span> layout only</td></tr>
-            <tr><td>Rendering</td><td>Native canvas</td><td>Canvas</td><td>WebGL</td><td>Canvas, SVG, WebGL</td><td class="n">none</td></tr>
-            <tr><td>Layouts</td><td>force, hierarchical, circular, grid</td><td>many (+ ext.)</td><td>ForceAtlas2, circular</td><td>many</td><td>force</td></tr>
-            <tr><td>Accessibility</td><td>keyboard, screen reader, reduced motion</td><td class="n">none built in</td><td class="n">none built in</td><td>some keyboard</td><td class="n">n/a</td></tr>
-            <tr><td>Dependencies</td><td>none (nsh-core for Rust)</td><td>none</td><td>graphology</td><td>@antv/g…</td><td>3 d3 modules</td></tr>
+            <tr><th scope="row">Runs inside NSH</th><td><span class="y" aria-hidden="true">✓</span> iOS · Android · desktop · web</td><td class="n"><span aria-hidden="true">✕</span> fails to load</td><td class="n"><span aria-hidden="true">✕</span> WebGL / DOM</td><td class="n"><span aria-hidden="true">✕</span> DOM</td><td><span class="y" aria-hidden="true">✓</span> layout only</td></tr>
+            <tr><th scope="row">Rendering</th><td>Native canvas</td><td>Canvas</td><td>WebGL</td><td>Canvas, SVG, WebGL</td><td class="n">none</td></tr>
+            <tr><th scope="row">Layouts</th><td>force, hierarchical, circular, grid</td><td>many (+ ext.)</td><td>ForceAtlas2, circular</td><td>many</td><td>force</td></tr>
+            <tr><th scope="row">Accessibility</th><td>keyboard, screen reader, reduced motion</td><td class="n">none built in</td><td class="n">none built in</td><td>some keyboard</td><td class="n">n/a</td></tr>
+            <tr><th scope="row">Dependencies</th><td>none (nsh-core for Rust)</td><td>none</td><td>graphology</td><td>@antv/g…</td><td>3 d3 modules</td></tr>
           </tbody>
         </table>
       </div>
@@ -461,20 +545,66 @@
 
 <footer>
   <div class="wrap">
-    <span>nsh-graph · Apache License 2.0</span>
+    <span>nsh-graph · <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
     <span>The demos on this page are the repo's own <code>example/</code> apps, built with <code>nsh package --target web</code>.</span>
   </div>
 </footer>
 
 <script>
-  // Copy-to-clipboard for the install snippet.
-  document.querySelectorAll("[data-copy]").forEach((b) => {
+  // Copy-to-clipboard for the install snippet and code blocks.
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  };
+  document.querySelectorAll("[data-copy], .copy-btn").forEach((b) => {
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+      const text = b.dataset.copy ?? b.parentElement.querySelector("code")?.textContent ?? "";
+      try { await copyText(text); b.textContent = "Copied"; }
       catch { b.textContent = "Copy failed"; }
       setTimeout(() => (b.textContent = "Copy"), 1500);
     });
   });
+
+  // Hide loading state when demo iframe settles, or show fallback if demo/ is unavailable.
+  (function () {
+    const frame = document.getElementById("demo-frame");
+    const loading = document.getElementById("demo-loading");
+    const fallback = document.getElementById("demo-fallback");
+    if (!frame || !loading || !fallback) return;
+    const showFallback = () => {
+      loading.hidden = true;
+      frame.hidden = true;
+      fallback.hidden = false;
+    };
+    frame.addEventListener("load", () => {
+      loading.hidden = true;
+      try {
+        const doc = frame.contentDocument;
+        if (doc) {
+          const title = (doc.title || "").toLowerCase();
+          const hasApp = doc.querySelector("canvas, script[type='module'], script[src]");
+          if (!hasApp && /(404|not found|error response)/.test(title)) {
+            showFallback();
+          }
+        }
+      } catch {
+        // Cross-origin frame loaded normally; keep iframe visible.
+      }
+    });
+    frame.addEventListener("error", showFallback);
+  })();
 
   // A faint, static network behind the hero. Seeded, so it is the same on every load.
   (function () {
