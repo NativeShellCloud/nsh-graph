@@ -4,7 +4,7 @@ An interactive network graph view for [Native Shell (NSH)](https://nsh.dev), wri
 backend for large graphs. It draws on NSH's native `<Canvas>`, so it runs on every NSH platform: iOS, Android, macOS,
 Windows, Linux, GPUI, and the web. It ships as an [nshm](#install): `nsh add nsh-graph`.
 
-**[Live demo and showcase →](https://jetsquirrel.github.io/nsh-graph/)** ([docs](https://jetsquirrel.github.io/nsh-graph/docs/) · [gallery](https://jetsquirrel.github.io/nsh-graph/gallery/))
+**[Live demo and showcase →](https://nativeshellcloud.github.io/nsh-graph/)** ([docs](https://nativeshellcloud.github.io/nsh-graph/docs/) · [gallery](https://nativeshellcloud.github.io/nsh-graph/gallery/))
 
 Its design draws on [gpui-graph](https://github.com/JetSquirrel/gpui-graph) (force model, community hulls, keyboard
 model) and on [Neo4j NVL](https://neo4j.com/docs/nvl/current/) (data model, controller methods, layouts).
@@ -44,7 +44,7 @@ backend.
 
 ```sh
 nsh add nsh-graph                    # from crates.io
-nsh add github:JetSquirrel/nsh-graph # or from GitHub
+nsh add github:NativeShellCloud/nsh-graph # or from GitHub
 ```
 
 This adds it to `"dependencies"` in the app's nsh.json and pins it in `nsh.lock`. Import the view from `"nsh-graph"`
@@ -410,7 +410,7 @@ cargo test                      # the Rust crate on its own
 package the way an app does (`"dependencies": { "nsh-graph": { "path": ".." } }`), so it also builds the crate.
 
 To release: bump `version` in `Cargo.toml`, then `cargo publish` and tag the same version
-(`git tag v0.8.0 && git push --tags`), which is what `nsh add github:JetSquirrel/nsh-graph` installs. Apps update
+(`git tag v0.8.0 && git push --tags`), which is what `nsh add github:NativeShellCloud/nsh-graph` installs. Apps update
 with `nsh update nsh-graph`.
 
 ## Roadmap
