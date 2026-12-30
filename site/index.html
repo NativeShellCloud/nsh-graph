@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nsh-graph · interactive network graphs for Native Shell</title>
-<meta name="description" content="An interactive network graph view for Native Shell (NSH), shipped as an nshm: a TSX component with an opt-in Rust backend for large graphs. Force-directed, hierarchical, circular and grid layouts on a native canvas, on iOS, Android, desktop and the web.">
+<title>nsh-graph · Interactive network graphs for Native Shell</title>
+<meta name="description" content="Interactive network graphs for Native Shell (NSH): a TSX component with an opt-in Rust backend and native canvas rendering on iOS, Android, desktop, and web.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://nativeshellcloud.github.io/nsh-graph/">
 <meta property="og:site_name" content="nsh-graph">
 <meta property="og:url" content="https://nativeshellcloud.github.io/nsh-graph/">
-<meta property="og:title" content="nsh-graph · interactive network graphs for Native Shell">
-<meta property="og:description" content="Interactive network graphs for Native Shell: one nshm, every platform.">
+<meta property="og:title" content="nsh-graph · Interactive network graphs for Native Shell">
+<meta property="og:description" content="Interactive network graphs for Native Shell: native canvas rendering and an opt-in Rust backend in one nshm package.">
 <meta property="og:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nsh-graph · interactive network graphs for Native Shell">
-<meta name="twitter:description" content="Interactive network graphs for Native Shell: one nshm, every platform.">
+<meta name="twitter:title" content="nsh-graph · Interactive network graphs for Native Shell">
+<meta name="twitter:description" content="Interactive network graphs for Native Shell: native canvas rendering and an opt-in Rust backend in one nshm package.">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
 <meta name="twitter:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 9L23 12L14 24Z' stroke='%23898781' stroke-width='2' fill='none'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%232a78d6'/%3E%3Ccircle cx='23' cy='12' r='5' fill='%23eb6834'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%231baf7a'/%3E%3C/svg%3E">
@@ -30,7 +30,7 @@
   "@type": "SoftwareSourceCode",
   "name": "nsh-graph",
   "version": "0.8.0",
-  "description": "An interactive network graph view for Native Shell (NSH): a TSX component with an opt-in Rust backend for large graphs.",
+  "description": "Interactive network graph component for Native Shell (NSH): a TSX view with an opt-in Rust backend for large graphs.",
   "url": "https://nativeshellcloud.github.io/nsh-graph/",
   "codeRepository": "https://github.com/NativeShellCloud/nsh-graph",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -322,19 +322,19 @@
   <div class="hero">
     <svg class="hero-bg" id="hero-bg" aria-hidden="true"></svg>
     <div class="wrap">
-      <div class="eyebrow">v0.8.0 · for Native Shell 0.11+ · Apache-2.0</div>
+      <div class="eyebrow">v0.8.0 · Native Shell 0.11+ · Apache-2.0</div>
       <h1>Interactive network graphs, <em>native</em> on every platform.</h1>
       <p class="lede">
-        A TSX component for <a href="https://nsh.dev">Native Shell</a>, with an opt-in Rust backend for large graphs.
-        Force-directed, hierarchical, circular and grid layouts, drawn on NSH's native canvas, with pan, zoom, drag,
-        multi-select, pinning and keyboard navigation. No DOM.
+        A TSX component for <a href="https://nsh.dev">Native Shell</a> with an opt-in Rust backend for large graphs.
+        Renders force-directed, hierarchical, circular, and grid layouts on NSH's native canvas with pan, zoom, drag,
+        multi-select, pinning, and keyboard navigation. No DOM.
       </p>
       <div class="cta">
-        <a class="btn primary" href="demo/">Open the live demo →</a>
+        <a class="btn primary" href="demo/">Open live demo →</a>
         <a class="btn" href="gallery/">Dataset gallery</a>
         <span class="install"><span><b>nsh add</b> nsh-graph</span><button type="button" data-copy="nsh add nsh-graph" aria-label="Copy install command">Copy</button></span>
       </div>
-      <div class="platforms" aria-label="Platforms">
+      <div class="platforms" aria-label="Supported platforms">
         <span>iOS</span><span>Android</span><span>macOS</span><span>Windows</span><span>Linux</span><span>GPUI</span><span>Web</span>
       </div>
 
@@ -342,27 +342,27 @@
         <div class="window">
           <div class="window-bar">
             <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="title">example/App.tsx · running on NSH's web runtime</div>
+            <div class="title">example/App.tsx · NSH web runtime</div>
             <a href="demo/" target="_blank" rel="noopener noreferrer">Full screen ↗</a>
           </div>
           <div class="frame">
-            <div class="loading" id="demo-loading" role="status" aria-live="polite">Loading the NSH runtime…</div>
+            <div class="loading" id="demo-loading" role="status" aria-live="polite">Loading NSH runtime…</div>
             <iframe id="demo-frame" src="demo/" title="nsh-graph live demo" allow="clipboard-write"></iframe>
             <div class="demo-fallback" id="demo-fallback" hidden>
-              <p>The embedded web demo could not be loaded here. Open the standalone demo directly or explore the documentation.</p>
+              <p>The embedded web demo could not load here. Open the standalone demo or read the documentation.</p>
               <div class="cta">
                 <a class="btn primary" href="demo/">Open live demo →</a>
                 <a class="btn" href="docs/">Read the docs</a>
               </div>
-              <img src="assets/og.png" width="1200" height="630" decoding="async" alt="Preview of the nsh-graph interactive demo app">
+              <img src="assets/og.png" width="1200" height="630" decoding="async" alt="Screenshot of the nsh-graph interactive demo showing a force-directed network graph">
             </div>
           </div>
         </div>
         <div class="hint">
-          <span>Drag to pan · scroll or pinch to zoom · <b>Reset view</b> (or <kbd>0</kbd>) brings it back</span>
-          <span>Double-click a node to load its neighbors</span>
+          <span>Drag to pan · scroll or pinch to zoom · <b>Reset view</b> (<kbd>0</kbd>) fits the graph</span>
+          <span>Double-click a node to load neighbors</span>
           <span>Right-click to pin</span>
-          <span><kbd>←</kbd><kbd>→</kbd> walk · <kbd>Enter</kbd> activate · <kbd>+</kbd><kbd>-</kbd><kbd>0</kbd> zoom</span>
+          <span><kbd>←</kbd><kbd>→</kbd> walk · <kbd>Enter</kbd> activate · <kbd>+</kbd><kbd>-</kbd> zoom</span>
         </div>
       </div>
     </div>
@@ -370,39 +370,39 @@
 
   <section id="features">
     <div class="wrap">
-      <h2>Everything a graph explorer needs</h2>
-      <p class="sub">The force model and keyboard model come from <a href="https://github.com/JetSquirrel/gpui-graph">gpui-graph</a>; the data model, controller and layouts follow <a href="https://neo4j.com/docs/nvl/current/">Neo4j NVL</a>.</p>
+      <h2>Built for interactive graph exploration</h2>
+      <p class="sub">Force simulation and keyboard navigation draw on <a href="https://github.com/JetSquirrel/gpui-graph">gpui-graph</a>; the data model, controller, and layouts follow <a href="https://neo4j.com/docs/nvl/current/">Neo4j NVL</a>.</p>
       <div class="grid">
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g stroke="var(--edge)" stroke-width="1.5"><path d="M22 22L8 12M22 22L36 10M22 22L34 34M22 22L10 34M8 12L10 34"/></g><circle cx="22" cy="22" r="6" fill="var(--c1)"/><circle cx="8" cy="12" r="4" fill="var(--c2)"/><circle cx="36" cy="10" r="4" fill="var(--c3)"/><circle cx="34" cy="34" r="4" fill="var(--c2)"/><circle cx="10" cy="34" r="4" fill="var(--c4)"/></svg>
           <h3>Four layouts, animated</h3>
-          <p>d3-style force with Barnes–Hut, collision, gravity and group clustering. Plus cycle-safe hierarchical (four directions), circular and grid. Switching tweens the nodes.</p>
+          <p>d3-style force layout with Barnes–Hut repulsion, collision, gravity, and group clustering, plus cycle-safe hierarchical (four directions), circular, and grid layouts. Switching layouts animates node positions.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="9" width="34" height="26" rx="4" fill="none" stroke="var(--edge)" stroke-width="1.5"/><circle cx="18" cy="22" r="5" fill="var(--c1)"/><path d="M24 20l10 4-4 1.5-1.5 4z" fill="var(--text)"/></svg>
-          <h3>Touch, mouse and keyboard</h3>
-          <p>Pan, wheel and pinch zoom, drag with optional sticky pins, tap to select, Shift-click or Shift-drag a box to select several, double-tap to expand, context menus. Arrow keys walk the graph.</p>
+          <h3>Touch, mouse, and keyboard</h3>
+          <p>Pan, wheel and pinch zoom, drag with optional sticky pins, tap or box-select, double-tap to expand, and context menus. Arrow keys walk the graph.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 30C12 12 32 12 38 30" fill="none" stroke="var(--edge)" stroke-width="1.5"/><path d="M6 30C12 22 32 22 38 30" fill="none" stroke="var(--edge)" stroke-width="1.5"/><circle cx="6" cy="30" r="4" fill="var(--c7)"/><circle cx="38" cy="30" r="4" fill="var(--c3)"/><path d="M38 14a5 5 0 1 1-1 0" fill="none" stroke="var(--edge)" stroke-width="1.5"/></svg>
-          <h3>Careful drawing</h3>
-          <p>Edges batched by state, arrows, curved parallel edges and self loops, edge captions, community hulls, degree-based sizing and label collision culling.</p>
+          <h3>Batched canvas drawing</h3>
+          <p>Edges batched by state with directional arrows, curved parallel edges, self-loops, edge captions, community hulls, degree-based node sizing, and label collision culling.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="14" cy="16" r="7" fill="var(--c1)"/><circle cx="30" cy="16" r="7" fill="var(--c2)"/><circle cx="22" cy="29" r="7" fill="var(--c3)"/></svg>
           <h3>Color-blind-safe palette</h3>
-          <p>Theme tokens for light and dark, and eight hues in a validated, never-cycled order. A category keeps its color when others are filtered out.</p>
+          <p>Light and dark theme tokens plus eight hues in a fixed, color-blind-safe order that never recycles. Categories keep their colors when others are filtered out.</p>
           <div class="swatches" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i><i style="background:var(--c7)"></i><i style="background:var(--c8)"></i></div>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g stroke="var(--edge)" stroke-width="1.5"><path d="M12 22L26 12M12 22L26 32M26 12L36 20"/></g><circle cx="12" cy="22" r="5" fill="var(--c1)"/><circle cx="26" cy="12" r="5" fill="var(--c2)"/><circle cx="26" cy="32" r="5" fill="var(--c2)"/><circle cx="36" cy="20" r="4" fill="none" stroke="var(--c3)" stroke-width="2" stroke-dasharray="3 2"/></svg>
           <h3>Diffed, incremental data</h3>
-          <p>Pass new <code>data</code> and it is merged by id: nodes keep their positions, pins and selection, and new nodes start beside a neighbor.</p>
+          <p>Pass updated <code>data</code> and changes diff by <code>id</code>: existing nodes keep their positions, pins, and selection, while new nodes spawn beside a connected neighbor.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="22" height="30" rx="3" fill="none" stroke="var(--edge)" stroke-width="1.5"/><circle cx="16" cy="16" r="3" fill="var(--c1)"/><circle cx="23" cy="25" r="3" fill="var(--c2)"/><path d="M16 16L23 25" stroke="var(--edge)" stroke-width="1.5"/><path d="M28 30l6 6m0 0v-5m0 5h-5" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h3>PNG export &amp; headless use</h3>
-          <p><code>controller.toImage()</code> renders the whole graph to a PNG. The engine, layouts and renderer are plain TypeScript you can run without the view.</p>
+          <p><code>controller.toImage()</code> exports the full graph as a PNG. The engine, layouts, and renderer are standalone TypeScript with no view dependency.</p>
         </div>
       </div>
     </div>
@@ -412,13 +412,13 @@
     <div class="wrap split">
       <div>
         <h2>A few lines of TSX</h2>
-        <p class="sub" style="margin-bottom:24px">Give it data and a controller. Everything else is optional.</p>
+        <p class="sub" style="margin-bottom:24px">Pass data and a controller; everything else is optional.</p>
         <ul class="points">
-          <li><b>Reactive controller.</b> <code>selection()</code>, <code>zoom()</code>, <code>legend()</code> and <code>settling()</code> are signals.</li>
-          <li><b>Imperative handle.</b> <code>fit</code>, <code>centerOn</code>, <code>select</code>, <code>relayout</code>, <code>setPinned</code>, <code>neighbors</code>, <code>toImage</code>.</li>
-          <li><b>Expand on demand.</b> <code>onNodeActivate</code> + <code>mergeGraphData</code> grows the graph in place.</li>
-          <li><b>Follows your theme.</b> Colors come from NSH theme tokens, or override any of them.</li>
-          <li><b>Accessible.</b> Keyboard walk, a screen-reader label and Reduce Motion support.</li>
+          <li><b>Reactive controller.</b> <code>selection()</code>, <code>zoom()</code>, <code>legend()</code>, and <code>settling()</code> are signals.</li>
+          <li><b>Imperative handle.</b> <code>fit</code>, <code>centerOn</code>, <code>select</code>, <code>relayout</code>, <code>setPinned</code>, <code>neighbors</code>, and <code>toImage</code>.</li>
+          <li><b>Expand on demand.</b> <code>onNodeActivate</code> and <code>mergeGraphData</code> grow the graph in place.</li>
+          <li><b>Follows your theme.</b> Colors resolve from NSH theme tokens, with per-graph overrides via <code>colors</code>.</li>
+          <li><b>Accessible.</b> Keyboard navigation, screen-reader labels, and Reduce Motion support.</li>
         </ul>
       </div>
       <div class="code-wrap">
@@ -459,11 +459,11 @@
   <section id="performance">
     <div class="wrap">
       <h2>Fast where it counts: on QuickJS</h2>
-      <p class="sub">NSH runs TSX on QuickJS everywhere except the web. nsh-graph's typed-array quadtree allocates nothing per tick, and its loops are written for an interpreter, so with the same forces it matches d3-force's layout quality at 3.9–8.2× the speed, and it lays out 3–11× faster than AntV G6's layouts. For large graphs, the opt-in Rust backend ticks and draws natively: 5,000 nodes settle in about 2.4 s instead of minutes.</p>
+      <p class="sub">NSH runs TSX on QuickJS on every platform except the web. nsh-graph's typed-array quadtree allocates nothing per tick and its hot loops are tuned for an interpreter, matching d3-force's layout quality at 3.9–8.2× the speed and laying out 3–11× faster than AntV G6. For large graphs, the opt-in Rust backend ticks and draws natively: 5,000 nodes settle in about 2.4 s instead of minutes.</p>
       <div class="bench">
         <div class="card">
-          <h3 style="margin-top:0">Time to a finished layout</h3>
-          <p>Flare imports, 220 nodes / 764 edges, inside NSH's QuickJS runtime. Lower is better.</p>
+          <h3 style="margin-top:0">Time to settle</h3>
+          <p>Flare imports (220 nodes, 764 edges) in NSH's QuickJS runtime. Lower is better.</p>
           <div class="bars" role="img" aria-label="nsh-graph 2.1 s, d3-force defaults 6.4 s, ForceAtlas2 6.5 s, d3-force same forces 10.0 s, AntV force 19.0 s, AntV Fruchterman 22.2 s">
             <div class="bar-row"><span class="lbl me">nsh-graph</span><div class="track"><div class="fill me" style="width:9.5%"><span>2.1 s</span></div></div></div>
             <div class="bar-row"><span class="lbl">d3-force, defaults</span><div class="track"><div class="fill" style="width:28.8%"><span>6.4 s</span></div></div></div>
@@ -472,14 +472,14 @@
             <div class="bar-row"><span class="lbl">AntV force (G6)</span><div class="track"><div class="fill" style="width:85.6%"><span>19.0 s</span></div></div></div>
             <div class="bar-row"><span class="lbl">AntV Fruchterman</span><div class="track"><div class="fill" style="width:100%"><span>22.2 s</span></div></div></div>
           </div>
-          <p class="note">WebCola didn't finish within the 120 s budget. On 1,500 nodes nsh-graph finishes in 12 s, d3-force and ForceAtlas2 in 68–99 s, and AntV's layouts not within 120 s. Full method and quality scores in <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/docs/comparison.md">docs/comparison.md</a>.</p>
+          <p class="note">WebCola did not finish within the 120 s budget. At 1,500 nodes, nsh-graph settles in 12 s, d3-force and ForceAtlas2 take 68–99 s, and AntV's layouts exceed 120 s. Full methodology and quality scores are in <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/docs/comparison.md">docs/comparison.md</a>.</p>
         </div>
         <div class="card">
           <h3 style="margin-top:0">JS time per frame</h3>
           <p>Measured headless on QuickJS with <code>nsh test example</code>.</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th scope="col">Graph</th><th scope="col" class="num">Tick</th><th scope="col" class="num">Draw</th><th scope="col" class="num">Settles</th></tr></thead>
+              <thead><tr><th scope="col">Graph (nodes / edges)</th><th scope="col" class="num">Tick</th><th scope="col" class="num">Draw</th><th scope="col" class="num">Settles</th></tr></thead>
               <tbody>
                 <tr><td>Karate club · 34 / 78</td><td class="num">0.7 ms</td><td class="num">1 ms</td><td class="num">0.2 s</td></tr>
                 <tr><td>Les Misérables · 77 / 254</td><td class="num">2.1 ms</td><td class="num">2.6 ms</td><td class="num">0.5 s</td></tr>
@@ -489,7 +489,7 @@
               </tbody>
             </table>
           </div>
-          <p class="note">A live force layout stays smooth up to a few hundred nodes. Past that, use the Rust backend, a static layout or starting positions.</p>
+          <p class="note">A live force layout stays responsive up to a few hundred nodes. Beyond that, enable the Rust backend, use a static layout, or supply starting positions.</p>
         </div>
       </div>
     </div>
@@ -497,8 +497,8 @@
 
   <section id="gallery">
     <div class="wrap">
-      <h2>Tested against real and nasty data</h2>
-      <p class="sub">Four open datasets and a set of synthetic edge cases, each in every layout. The test suite checks that positions stay finite, everything ends up on screen, and the layout settles.</p>
+      <h2>Tested on real datasets and edge cases</h2>
+      <p class="sub">Four open datasets and a suite of synthetic edge cases, each exercised in every layout. The test suite verifies that coordinates stay finite, nodes fit on screen, and layouts settle.</p>
       <div class="chips">
         <span>Zachary's karate club</span><span>Les Misérables</span><span>Flare class tree</span><span>Flare imports</span>
         <span>Scale-free · 1500</span><span>Star · 300 leaves</span><span>Complete K30</span><span>Chain · 200</span>
@@ -507,37 +507,37 @@
       <a class="gallery-shot" href="gallery/">
         <img src="assets/gallery.png" width="2400" height="1520" loading="lazy" decoding="async" alt="The nsh-graph gallery showing Zachary's karate club in a force layout, split into two colored factions">
       </a>
-      <p class="hint" style="margin-top:16px"><a href="gallery/">Open the live gallery →</a></p>
+      <p class="hint" style="margin-top:16px"><a href="gallery/">Open live gallery →</a></p>
     </div>
   </section>
 
   <section id="compare">
     <div class="wrap">
       <h2>How it compares</h2>
-      <p class="sub">Browser libraries need a DOM, so none of them load inside NSH. nsh-graph is built for it.</p>
+      <p class="sub">Browser graph libraries depend on a DOM and cannot load inside NSH. nsh-graph runs natively on NSH's canvas.</p>
       <div class="compare">
         <table>
           <thead><tr><th scope="col">Capability</th><th scope="col">nsh-graph</th><th scope="col">Cytoscape.js</th><th scope="col">sigma.js</th><th scope="col">AntV G6</th><th scope="col">d3-force</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Runs inside NSH</th><td><span class="y" aria-hidden="true">✓</span> iOS · Android · desktop · web</td><td class="n"><span aria-hidden="true">✕</span> fails to load</td><td class="n"><span aria-hidden="true">✕</span> WebGL / DOM</td><td class="n"><span aria-hidden="true">✕</span> DOM</td><td><span class="y" aria-hidden="true">✓</span> layout only</td></tr>
-            <tr><th scope="row">Rendering</th><td>Native canvas</td><td>Canvas</td><td>WebGL</td><td>Canvas, SVG, WebGL</td><td class="n">none</td></tr>
-            <tr><th scope="row">Layouts</th><td>force, hierarchical, circular, grid</td><td>many (+ ext.)</td><td>ForceAtlas2, circular</td><td>many</td><td>force</td></tr>
-            <tr><th scope="row">Accessibility</th><td>keyboard, screen reader, reduced motion</td><td class="n">none built in</td><td class="n">none built in</td><td>some keyboard</td><td class="n">n/a</td></tr>
-            <tr><th scope="row">Dependencies</th><td>none (nsh-core for Rust)</td><td>none</td><td>graphology</td><td>@antv/g…</td><td>3 d3 modules</td></tr>
+            <tr><th scope="row">Runs inside NSH</th><td><span class="y" aria-hidden="true">✓</span> iOS · Android · desktop · web</td><td class="n"><span aria-hidden="true">✕</span> Fails to load</td><td class="n"><span aria-hidden="true">✕</span> WebGL / DOM</td><td class="n"><span aria-hidden="true">✕</span> DOM</td><td><span class="y" aria-hidden="true">✓</span> Layout only</td></tr>
+            <tr><th scope="row">Rendering</th><td>Native canvas</td><td>Canvas</td><td>WebGL</td><td>Canvas, SVG, WebGL</td><td class="n">None</td></tr>
+            <tr><th scope="row">Layouts</th><td>Force, hierarchical, circular, grid</td><td>Many (+ extensions)</td><td>ForceAtlas2, circular</td><td>Many</td><td>Force</td></tr>
+            <tr><th scope="row">Accessibility</th><td>Keyboard, screen reader, reduced motion</td><td class="n">None built in</td><td class="n">None built in</td><td>Partial keyboard</td><td class="n">N/A</td></tr>
+            <tr><th scope="row">Dependencies</th><td>None (nsh-core for Rust)</td><td>None</td><td>graphology</td><td>@antv/g…</td><td>3 d3 modules</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Honest gaps: no WebGL scale, nested groups, lasso selection, node icons or graph algorithms yet. See the <a href="https://github.com/NativeShellCloud/nsh-graph#roadmap">roadmap</a>.</p>
+      <p class="note">Current limitations: no WebGL scale, nested groups, lasso selection, node icons, or graph algorithms yet. See the <a href="https://github.com/NativeShellCloud/nsh-graph#roadmap">roadmap</a>.</p>
     </div>
   </section>
 
   <div class="closing">
     <div class="wrap">
-      <h2>Drop a graph into your NSH app</h2>
-      <p class="sub" style="margin:0 auto 28px">Requires NSH 0.11 or later. <code>nsh add nsh-graph</code> brings the TSX view and its Rust backend; the app builds with the Rust toolchain.</p>
+      <h2>Add a graph to your NSH app</h2>
+      <p class="sub" style="margin:0 auto 28px">Requires NSH 0.11 or later. <code>nsh add nsh-graph</code> installs both the TSX view and its Rust backend; apps build with the Rust toolchain.</p>
       <div class="cta">
         <a class="btn primary" href="docs/">Read the docs</a>
-        <a class="btn" href="https://github.com/NativeShellCloud/nsh-graph">Star on GitHub</a>
+        <a class="btn" href="https://github.com/NativeShellCloud/nsh-graph">View on GitHub</a>
       </div>
     </div>
   </div>
@@ -546,7 +546,7 @@
 <footer>
   <div class="wrap">
     <span>nsh-graph · <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
-    <span>The demos on this page are the repo's own <code>example/</code> apps, built with <code>nsh package --target web</code>.</span>
+    <span>The live demos on this site are built from <code>example/</code> with <code>nsh package --target web</code>.</span>
   </div>
 </footer>
 
