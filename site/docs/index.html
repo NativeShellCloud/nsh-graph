@@ -645,6 +645,7 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
               <tr><td><code>counts</code></td><td><code>true</code></td><td>Display node counts beside each swatch.</td></tr>
               <tr><td><code>direction</code></td><td><code>"row"</code></td><td><code>"row"</code> (wrapping) or <code>"column"</code>.</td></tr>
               <tr><td><code>style</code>, <code>class</code></td><td>—</td><td>Container styling.</td></tr>
+              <tr><td><code>itemStyle</code>, <code>swatchStyle</code>, <code>labelStyle</code>, <code>countStyle</code></td><td>—</td><td>Styling of each part, each with a <code>…Class</code> twin.</td></tr>
             </tbody>
           </table>
         </div>
@@ -669,6 +670,11 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
 /&gt;</code></pre>
           <button class="copy-btn" type="button">Copy</button>
         </div>
+
+        <h3>Theme tokens &amp; words</h3>
+        <p>
+          Every look is a token of the app's theme, resolved as <a href="https://ui.nsh.dev">NSH UI</a> does: <code>graph-background</code>, <code>graph-foreground</code>, <code>graph-edge</code>, <code>graph-edge-active</code>, <code>graph-edge-foreground</code>, <code>graph-selection</code>, <code>graph-1</code> … <code>graph-8</code> and <code>graph-other</code>, else the semantic token each derives from. The tooltip reads <code>popover-*</code> and the focus ring <code>ring-*</code>. NSH UI itself is not required. <code>setGraphLabels</code> translates the components' own words. The <a href="https://github.com/NativeShellCloud/nsh-graph#theme">README</a> lists every token and its default.
+        </p>
       </section>
 
       <!-- COMMUNITIES -->

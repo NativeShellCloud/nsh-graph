@@ -29,6 +29,7 @@ import {
   type Point,
   type PointerType,
   type StyleProp,
+  type Tokens,
   type TouchPoint,
   type ViewRef,
   type ViewStyle,
@@ -36,8 +37,9 @@ import {
 } from "nsh";
 import type { GraphController } from "./controller";
 import { GraphEngine, type EngineOptions } from "./engine";
-import { OTHER, PALETTE_DARK, PALETTE_LIGHT, withAlpha } from "./palette";
+import { graphLabels } from "./labels";
 import { renderGraph, type RenderTheme } from "./render";
+import { resolveFocusRing, resolveRenderTheme, type TokenReader } from "./theme";
 import { GraphTooltip } from "./GraphTooltip";
 import { tooltipInfo, type TooltipTarget } from "./tooltip";
 import type {
@@ -98,9 +100,9 @@ export interface GraphViewProps<N = unknown, E = unknown> {
    */
   reduceMotion?: boolean;
 
-  /** Colors over the theme's. */
+  /** Colors over the theme's (its `graph-*` tokens, else its semantic ones). */
   colors?: GraphColors;
-  /** Caption font family. Default "system-ui". */
+  /** Caption font family. Default: the theme's `font-sans`, else "system-ui". */
   fontFamily?: string;
 
   /** The selection changed (a tap, the keyboard, or the controller). */
@@ -157,12 +159,6 @@ const CHUNKED_LOAD = 8_000;
 const HOVER_REST_MS = 80;
 /** The tooltip's distance from the pointer, in points. */
 const TIP_OFFSET = 14;
-
-/** The canvas's accessibility hint: Shift adds to the selection only when the view allows several. */
-export const keyboardHint = (multiSelect: boolean): string =>
-  multiSelect
-    ? "Arrow keys move between nodes, Shift adds them to the selection, Enter opens one, plus and minus zoom, 0 fits"
-    : "Arrow keys move between nodes, Enter opens one, plus and minus zoom, 0 fits";
 
 /** Hit-test slop matches pointer precision: generous on fingers, crisp (matching hover) on mouse and pen. */
 const slopFor = (pointerType?: PointerType | null): number =>
@@ -240,26 +236,10 @@ export function GraphView<N = unknown, E = unknown>(props: GraphViewProps<N, E>)
   const tipTarget = signal<TooltipTarget | null>(null);
   const tipPlace = signal<TipPlace | null>(null);
 
-  const theme = computed<RenderTheme>(() => {
-    const c = props.colors ?? {};
-    const dark = colorScheme() === "dark";
-    const fg = token("foreground");
-    const muted = token("muted-foreground");
-    return {
-      background: c.background ?? null,
-      text: c.text ?? fg,
-      surface: c.surface ?? c.background ?? token("background"),
-      edge: c.edge ?? withAlpha(muted, dark ? 0.55 : 0.5),
-      edgeHighlight: c.edgeHighlight ?? withAlpha(fg, 0.85),
-      edgeText: c.edgeText ?? muted,
-      selection: c.selection ?? token("primary"),
-      palette: c.palette ?? (dark ? PALETTE_DARK : PALETTE_LIGHT),
-      other: c.other ?? OTHER,
-      fontFamily: props.fontFamily ?? "system-ui",
-      // Edges take their nodes' colors unless the app gave them one.
-      edgeTint: c.edge === undefined,
-    };
-  });
+  const read: TokenReader = (name) => token(name as keyof Tokens);
+  const theme = computed<RenderTheme>(() =>
+    resolveRenderTheme(read, colorScheme() === "dark", props.colors, props.fontFamily));
+  const focusRing = computed(() => resolveFocusRing(read));
 
   // False once the view unmounts: nothing may wake the frame loop after that (a load finishing, say).
   let alive = true;
@@ -845,24 +825,17 @@ export function GraphView<N = unknown, E = unknown>(props: GraphViewProps<N, E>)
   // ---- Accessibility
 
   const label = () => {
-    const base = props.accessibilityLabel ?? "Graph";
+    const words = graphLabels();
     dataVersion();
+    const parts = [words.size(engine.nodeCount, engine.edgeCount)];
+    if (engine.supersShown > 0) parts.push(words.collapsedGroups(engine.supersShown));
     const sel = selection();
-    const what =
-      sel?.kind === "node" && sel.nodes.length > 1
-        ? `, ${sel.nodes.length} nodes selected`
-        : sel?.kind === "node"
-        ? `, selected ${sel.node.caption ?? sel.node.id}`
-        : sel?.kind === "edge"
-          ? `, selected ${sel.edge.caption ?? "edge"}`
-        : sel?.kind === "group"
-          ? `, selected group ${sel.group.label} of ${sel.group.nodes.length} nodes, collapsed`
-        : sel?.kind === "bundle"
-          ? `, selected ${sel.edges.length} edges`
-          : "";
-    const collapsed = engine.supersShown;
-    const groups = collapsed > 0 ? `, ${collapsed} ${collapsed === 1 ? "group" : "groups"} collapsed` : "";
-    return `${base}: ${engine.nodeCount} nodes, ${engine.edgeCount} edges${groups}${what}`;
+    if (sel?.kind === "node") {
+      parts.push(sel.nodes.length > 1 ? words.selectedNodes(sel.nodes.length) : words.selectedNode(sel.node.caption ?? sel.node.id));
+    } else if (sel?.kind === "edge") parts.push(words.selectedEdge(sel.edge.caption ?? null));
+    else if (sel?.kind === "group") parts.push(words.selectedGroup(sel.group.label, sel.group.nodes.length));
+    else if (sel?.kind === "bundle") parts.push(words.selectedEdges(sel.edges.length));
+    return `${props.accessibilityLabel ?? words.graph}: ${parts.join(", ")}`;
   };
 
   // ---- Tooltip
@@ -905,11 +878,11 @@ export function GraphView<N = unknown, E = unknown>(props: GraphViewProps<N, E>)
           canvasRef = el;
         }}
         style={{ flex: 1 }}
-        focusVisibleStyle={{ outlineWidth: 2, outlineColor: token("ring"), outlineOffset: -2 }}
+        focusVisibleStyle={{ outlineWidth: focusRing().width, outlineColor: focusRing().color, outlineOffset: -focusRing().width }}
         testID={props.testID}
         role="image"
         accessibilityLabel={label()}
-        accessibilityHint={keyboardHint(multi())}
+        accessibilityHint={graphLabels().keyboardHint(multi())}
         focusable
         captureKeys={KEYS}
         onKeyDown={onKeyDown}
@@ -938,7 +911,7 @@ export function GraphView<N = unknown, E = unknown>(props: GraphViewProps<N, E>)
             cx.font = `13px ${t.fontFamily}`;
             cx.textAlign = "center";
             cx.textBaseline = "middle";
-            cx.fillText("Loading…", size.width / 2, size.height / 2);
+            cx.fillText(graphLabels().loading, size.width / 2, size.height / 2);
             engine.dirty = false;
             return;
           }

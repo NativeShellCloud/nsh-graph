@@ -24,7 +24,7 @@ model) and on [Neo4j NVL](https://neo4j.com/docs/nvl/current/) (data model, cont
   whole, the hubs (nodes far busier than typical) stay captioned, in bigger type the busier they are.
 - **Communities**: [collapse a group](#communities) into one super node with its member count; edges to it are
   bundled per direction and captioned `×N`. Double-tap (or Enter) expands it, members back where they were.
-- **Colors**: theme tokens (light and dark) plus a categorical palette validated for color-blind viewers. Its
+- **Colors**: [theme tokens](#theme) (light and dark) plus a categorical palette validated for color-blind viewers. Its
   order is fixed and never cycled; categories past the eighth share a neutral gray. A category keeps its color
   when others are filtered out.
 - **Data**: pass `data`. Changes are diffed by id, so nodes keep their positions, pins and selection; new nodes
@@ -127,8 +127,8 @@ interface GraphEdge<T> { id?: string; from: string; to: string; caption?: string
 | `multiSelect` | `true` | Shift/Ctrl/⌘-click, Shift-drag box, Shift + arrows, Ctrl/⌘ + A. `false`: one item at a time. |
 | `minZoom` / `maxZoom` | `0.05` / `6` | |
 | `reduceMotion` | the system setting | `true`: settle without animating, showing progress twice a second. |
-| `colors` | theme | `background`, `text`, `surface`, `edge`, `edgeHighlight`, `edgeText`, `selection`, `palette`, `other`. |
-| `fontFamily` | `"system-ui"` | |
+| `colors` | [theme](#theme) | `background`, `text`, `surface`, `edge`, `edgeHighlight`, `edgeText`, `selection`, `palette`, `other`. |
+| `fontFamily` | the theme's `font-sans`, else `"system-ui"` | |
 | `onSelectionChange(selection)` | | `{ kind: "node", node, nodes }` (`node` is the one selected last, `nodes` all of them), `{ kind: "edge", edge }`, `{ kind: "group", group }` (a super node), `{ kind: "bundle", edges }` or `null`. |
 | `onNodeActivate(node)` | | Double-tap, double-click or Enter. |
 | `onGroupToggle(group, collapsed)` | | A group was collapsed or expanded. |
@@ -137,6 +137,42 @@ interface GraphEdge<T> { id?: string; from: string; to: string; caption?: string
 | `tooltip(target)` | | Content in place of the built-in card; return `null` for none, or a `<GraphTooltip kicker title detail swatch>` for the same look with your own lines. |
 | `onContextMenu(target, { position, pagePosition })` | | Open a menu with `Menu.popup(items, e.pagePosition)` from `nsh/desktop`. |
 | `style`, `class`, `testID`, `accessibilityLabel` | | |
+
+### Theme
+
+The view, the legend and the tooltip take their look from the app's theme (`nsh.json` `"theme"`, or `setTheme`), resolved
+as [NSH UI](https://ui.nsh.dev) does: a `graph-*` token if the theme has it, else a semantic token, else a fixed
+default. NSH UI is not required; an app that puts its tokens in its theme file gets matching corners, shadows and focus
+rings. A prop (`colors`, `fontFamily`) wins over every token.
+
+```json
+{ "cssVars": { "light": { "graph-selection": "#0f766e", "graph-1": "#0f766e" }, "dark": { "graph-selection": "#2dd4bf" } } }
+```
+
+| Token | Without it | |
+|---|---|---|
+| `graph-background` | transparent | Behind the graph, and the halo around captions. |
+| `graph-foreground` / `graph-edge-foreground` | `foreground` / `muted-foreground` | Captions of nodes / edges. |
+| `graph-edge` / `graph-edge-active` | the source node's color / `foreground` at 85% | Edges / those of the hovered or selected node. |
+| `graph-selection` | `primary` | The selection ring and box. |
+| `graph-1` … `graph-8`, `graph-other` | the built-in palette | One slot at a time; the default hues are validated for color-blind viewers, yours are not. |
+| `popover-border`, `popover-radius`, `popover-shadow` (0–4), `spacing` | `border`, `radius-md` or `radius` - 2, 3, 4 | The tooltip's card, with `popover` and `popover-foreground`. |
+| `ring`, `ring-width`, `ring-opacity` | the theme's `ring`, 2, 1 | The keyboard focus ring. It can be restyled, not removed. |
+| `touch-target` | 44 | How far around the legend's small toggle a finger may land. |
+
+NSH UI's `ThemeScope` reaches only its own components: for one graph that differs, use `colors`.
+
+`<GraphLegend>` and `<GraphTooltip>` take `class` / `style` on the root and on their parts: `item`, `swatch`, `label` and
+`count` in the legend (`labelClass`, `labelStyle`), `kicker`, `title` and `detail` in the tooltip.
+
+### Words
+
+The tooltip, the legend and what screen readers hear are in English. `setGraphLabels` replaces any of them (`GraphLabels`
+lists them all); given a function that reads a signal, the words on screen follow the app's locale.
+
+```ts
+setGraphLabels(() => (locale() === "zh" ? { legend: "图例", relationshipCount: (n) => `${n} 条关系` } : {}));
+```
 
 ### Controller
 
@@ -270,6 +306,8 @@ src/
   GraphLegend.tsx legend component
   GraphTooltip.tsx the tooltip card
   tooltip.ts      what the built-in tooltip says (plain TypeScript)
+  theme.ts        the theme's tokens, resolved into colors, the popup look and the focus ring
+  labels.ts       the words the components say, and setGraphLabels
   native.ts       the optional Rust backend's interface and setNativeBackend
   neptune.ts      Amazon Neptune: openCypher and Gremlin results as graph data, an HTTPS client
   standins.ts     marks nodes a query result names without describing

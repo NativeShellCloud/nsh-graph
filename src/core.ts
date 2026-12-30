@@ -3,6 +3,7 @@
  * 2D canvas renderer, palette, tooltip model, and AWS Neptune / SigV4 adapters, with zero dependency on `"nsh"`.
  */
 export { tooltipInfo, type TooltipInfo, type TooltipTarget } from "./tooltip";
+export { setGraphLabels, graphLabels, DEFAULT_LABELS, type GraphLabels } from "./labels";
 export { GraphEngine, mergeGraphData, DEFAULT_OPTIONS, type EngineOptions, type EngineEvent } from "./engine";
 export { ForceSimulation, DEFAULT_FORCE } from "./simulation";
 export { setNativeBackend, nativeBackend, type NativeBackend, type NativeForceLayout, type NativeGraphPainter } from "./native";
