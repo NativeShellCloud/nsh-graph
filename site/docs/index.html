@@ -6,7 +6,46 @@
 <title>Docs · nsh-graph</title>
 <meta name="description" content="Complete documentation and API reference for nsh-graph: GraphView props, GraphController, layouts, communities, GraphLegend, GraphTooltip, Amazon Neptune, Rust backend, and headless use.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nativeshellcloud.github.io/nsh-graph/docs/">
+<meta property="og:site_name" content="nsh-graph">
+<meta property="og:url" content="https://nativeshellcloud.github.io/nsh-graph/docs/">
+<meta property="og:title" content="Docs · nsh-graph">
+<meta property="og:description" content="API reference for nsh-graph: GraphView props, GraphController, layouts, communities, Amazon Neptune, Rust backend, and headless use.">
+<meta property="og:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docs · nsh-graph">
+<meta name="twitter:description" content="API reference for nsh-graph: GraphView props, GraphController, layouts, communities, Amazon Neptune, Rust backend, and headless use.">
+<meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
+<meta name="twitter:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 9L23 12L14 24Z' stroke='%23898781' stroke-width='2' fill='none'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%232a78d6'/%3E%3Ccircle cx='23' cy='12' r='5' fill='%23eb6834'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%231baf7a'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "nsh-graph Reference Documentation",
+  "description": "Complete documentation and API reference for nsh-graph: GraphView props, GraphController, layouts, communities, GraphLegend, GraphTooltip, Amazon Neptune, Rust backend, and headless use.",
+  "url": "https://nativeshellcloud.github.io/nsh-graph/docs/",
+  "image": "https://nativeshellcloud.github.io/nsh-graph/assets/og.png",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "nsh-graph",
+    "version": "0.8.0",
+    "codeRepository": "https://github.com/NativeShellCloud/nsh-graph",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Native Shell Cloud",
+    "url": "https://nativeshell.cloud/"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #fbfaf8;
@@ -19,7 +58,7 @@
     --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100;
     --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #e34948;
     --code-bg: #f3f1ed;
-    --tok-k: #6250d6; --tok-s: #008300; --tok-c: #8a867e; --tok-t: #2a78d6;
+    --tok-k: #6250d6; --tok-s: #008300; --tok-c: #6b6760; --tok-t: #2a78d6;
     --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   }
@@ -35,7 +74,7 @@
       --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
       --c5: #d55181; --c6: #0ca30c; --c7: #9085e9; --c8: #e66767;
       --code-bg: #1b1b19;
-      --tok-k: #a99ff0; --tok-s: #6fcf7a; --tok-c: #7c7972; --tok-t: #6aa8f0;
+      --tok-k: #a99ff0; --tok-s: #6fcf7a; --tok-c: #938f88; --tok-t: #6aa8f0;
     }
   }
   * { box-sizing: border-box; }
@@ -46,8 +85,15 @@
   }
   a { color: var(--c1); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; border-radius: 4px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 100;
+    padding: 8px 14px; border-radius: 8px;
+    background: var(--text); color: var(--bg); font-size: 14px; font-weight: 550;
+  }
+  .skip-link:focus { top: 12px; text-decoration: none; }
   code, pre { font-family: var(--mono); font-size: 0.86em; }
-  :not(pre) > code { background: var(--surface-2); padding: .12em .38em; border-radius: 4px; }
+  :not(pre) > code { background: var(--surface-2); padding: .12em .38em; border-radius: 4px; overflow-wrap: break-word; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* top nav */
@@ -58,7 +104,7 @@
     border-bottom: 1px solid var(--border);
   }
   header.nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); letter-spacing: -.01em; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); letter-spacing: -.01em; white-space: nowrap; }
   .brand:hover { text-decoration: none; }
   .brand svg { width: 22px; height: 22px; }
   header.nav nav { display: flex; gap: 20px; margin-left: auto; font-size: 14px; }
@@ -122,7 +168,7 @@
   .mobile-toc .links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13.5px; }
 
   /* prose */
-  article.content { max-width: 790px; min-width: 0; }
+  main.content { max-width: 790px; min-width: 0; }
   .doc-header { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
   .eyebrow { font: 500 12.5px/1 var(--mono); color: var(--muted); letter-spacing: .02em; }
   h1 { font-size: clamp(30px, 4.5vw, 42px); line-height: 1.1; letter-spacing: -.03em; margin: 10px 0 12px; }
@@ -151,7 +197,7 @@
   /* code blocks */
   .code-wrap { position: relative; margin: 14px 0 20px; }
   pre {
-    margin: 0; padding: 16px 18px; background: var(--code-bg); border: 1px solid var(--border);
+    margin: 0; padding: 16px 72px 16px 18px; background: var(--code-bg); border: 1px solid var(--border);
     border-radius: 10px; overflow-x: auto; line-height: 1.6;
   }
   .copy-btn {
@@ -197,26 +243,34 @@
 
   /* palette swatches */
   .palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0 18px; }
-  .swatch { border-radius: 6px; padding: 8px 6px; font: 11px var(--mono); color: #fff; text-align: center; }
+  .swatch { border-radius: 6px; padding: 8px 6px; font: 600 11px var(--mono); color: #fff; text-align: center; }
+  .swatch.dark-ink { color: #1b1a18; }
 
   footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 
   @media (max-width: 900px) {
-    .docs-shell { grid-template-columns: 1fr; gap: 0; padding-top: 24px; }
+    .docs-shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
     aside.toc { display: none; }
     .mobile-toc { display: block; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
+    header.nav .wrap { gap: 12px; }
+    header.nav nav { gap: 12px; font-size: 13.5px; }
     header.nav nav a.opt { display: none; }
     .palette-grid { grid-template-columns: repeat(4, 1fr); }
     td:first-child { white-space: normal; }
+    pre { padding: 14px 64px 14px 14px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -224,11 +278,11 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9L23 12L14 24Z" stroke="var(--edge)" stroke-width="2" fill="none"/><circle cx="9" cy="9" r="5" fill="var(--c1)"/><circle cx="23" cy="12" r="5" fill="var(--c2)"/><circle cx="14" cy="24" r="5" fill="var(--c3)"/></svg>
       nsh-graph
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="../" class="opt">Overview</a>
       <a href="../demo/">Demo</a>
       <a href="../gallery/">Gallery</a>
-      <a href="./" class="active">Docs</a>
+      <a href="./" class="active" aria-current="page">Docs</a>
       <a href="https://github.com/NativeShellCloud/nsh-graph">GitHub</a>
     </nav>
   </div>
@@ -261,7 +315,8 @@
       </div>
     </aside>
 
-    <article class="content">
+    <main id="main" class="content">
+      <article>
       <details class="mobile-toc">
         <summary>On this page</summary>
         <div class="links">
@@ -411,8 +466,8 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
           <div class="swatch" style="background:var(--c1)">1</div>
           <div class="swatch" style="background:var(--c2)">2</div>
           <div class="swatch" style="background:var(--c3)">3</div>
-          <div class="swatch" style="background:var(--c4)">4</div>
-          <div class="swatch" style="background:var(--c5)">5</div>
+          <div class="swatch dark-ink" style="background:var(--c4)">4</div>
+          <div class="swatch dark-ink" style="background:var(--c5)">5</div>
           <div class="swatch" style="background:var(--c6)">6</div>
           <div class="swatch" style="background:var(--c7)">7</div>
           <div class="swatch" style="background:var(--c8)">8</div>
@@ -424,7 +479,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
         <h2>GraphView props</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+            <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr><td><code>data</code></td><td><em>required</em></td><td><code>GraphDataInput</code> (<code>{ nodes, edges }</code>). Changes are diffed by id.</td></tr>
               <tr><td><code>controller</code></td><td>—</td><td>Imperative &amp; reactive handle from <code>createGraphController()</code>.</td></tr>
@@ -472,7 +527,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
         <h3>ForceConfig defaults</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
               <tr><td><code>linkDistance</code></td><td><code>90</code></td><td>Target spring length in points.</td></tr>
               <tr><td><code>charge</code></td><td><code>-320</code></td><td>Many-body force strength (negative repels).</td></tr>
@@ -491,7 +546,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
         <h3>HierarchicalConfig defaults</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
               <tr><td><code>direction</code></td><td><code>"down"</code></td><td><code>"down"</code>, <code>"up"</code>, <code>"right"</code>, or <code>"left"</code>.</td></tr>
               <tr><td><code>layerGap</code></td><td><code>110</code></td><td>Distance between consecutive layers, in points.</td></tr>
@@ -509,7 +564,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
         </p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Input</th><th>Action</th></tr></thead>
+            <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
             <tbody>
               <tr><td>Drag background / two-finger scroll</td><td>Pan viewport</td></tr>
               <tr><td>Mouse wheel / Ctrl+scroll / pinch</td><td>Zoom around cursor or gesture midpoint</td></tr>
@@ -582,7 +637,7 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
         </p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+            <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr><td><code>controller</code></td><td><em>required</em></td><td>The <code>GraphController</code> to observe.</td></tr>
               <tr><td><code>maxItems</code></td><td>unlimited</td><td>Collapse entries past this count behind a <code>+N more</code> / <code>Show less</code> toggle (e.g. <code>maxItems={8}</code> matches the 8 palette hues).</td></tr>
@@ -706,7 +761,7 @@ opt-level = 3</code></pre>
 
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Graph (nodes / edges)</th><th class="num">Tick (TS → Rust)</th><th class="num">Settles (TS → Rust)</th><th class="num">Draw (TS → Rust)</th></tr></thead>
+            <thead><tr><th scope="col">Graph (nodes / edges)</th><th scope="col" class="num">Tick (TS → Rust)</th><th scope="col" class="num">Settles (TS → Rust)</th><th scope="col" class="num">Draw (TS → Rust)</th></tr></thead>
             <tbody>
               <tr><td>Flare imports (220 / 764)</td><td class="num">6.9 → 0.2 ms</td><td class="num">1.9 → 0.06 s</td><td class="num">—</td></tr>
               <tr><td>Star (301 / 300)</td><td class="num">9.5 → 0.2 ms</td><td class="num">2.7 → 0.09 s</td><td class="num">—</td></tr>
@@ -755,33 +810,69 @@ opt-level = 3</code></pre>
           See <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/docs/comparison.md">docs/comparison.md</a> for full methodology, quality metrics, and head-to-head benchmarks against d3-force, ForceAtlas2, AntV G6, and WebCola.
         </p>
       </section>
-    </article>
+      </article>
+    </main>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    <span>nsh-graph · Apache License 2.0</span>
+    <span>nsh-graph · <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
     <span><a href="../">Home</a> · <a href="../demo/">Demo</a> · <a href="../gallery/">Gallery</a> · <a href="https://github.com/NativeShellCloud/nsh-graph">GitHub</a></span>
   </div>
 </footer>
 
 <script>
   // Copy buttons on code blocks.
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  };
   document.querySelectorAll(".copy-btn").forEach((btn) => {
+    if (!btn.hasAttribute("aria-label")) btn.setAttribute("aria-label", "Copy code");
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copy ?? btn.parentElement.querySelector("code")?.textContent ?? "";
-      try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+      try { await copyText(text); btn.textContent = "Copied"; }
       catch { btn.textContent = "Failed"; }
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     });
   });
 
+  // Make scrollable code blocks keyboard-accessible.
+  document.querySelectorAll("pre").forEach((el) => {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+  });
+
+  // Collapse mobile TOC after selecting an anchor.
+  const mobileToc = document.querySelector("details.mobile-toc");
+  if (mobileToc) {
+    mobileToc.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => { mobileToc.open = false; });
+    });
+  }
+
   // Highlight active sidebar link while scrolling.
   const tocLinks = [...document.querySelectorAll("aside.toc a")];
   const byId = new Map(tocLinks.map((a) => [a.getAttribute("href").slice(1), a]));
   const setCurrent = (id) => {
-    tocLinks.forEach((a) => a.classList.toggle("current", a === byId.get(id)));
+    tocLinks.forEach((a) => {
+      const active = a === byId.get(id);
+      a.classList.toggle("current", active);
+      if (active) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   };
   if (tocLinks.length) setCurrent(tocLinks[0].getAttribute("href").slice(1));
   const observer = new IntersectionObserver(
