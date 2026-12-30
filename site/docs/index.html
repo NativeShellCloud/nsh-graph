@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs · nsh-graph</title>
-<meta name="description" content="Complete documentation and API reference for nsh-graph: GraphView props, GraphController, layouts, communities, GraphLegend, GraphTooltip, Amazon Neptune, Rust backend, and headless use.">
+<meta name="description" content="API reference and guide for nsh-graph: GraphView props, layouts, GraphController, theme tokens, localization, communities, Amazon Neptune, Rust backend, and headless use.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="nsh-graph">
 <meta property="og:url" content="https://nativeshellcloud.github.io/nsh-graph/docs/">
 <meta property="og:title" content="Docs · nsh-graph">
-<meta property="og:description" content="API reference for nsh-graph: GraphView props, GraphController, layouts, communities, Amazon Neptune, Rust backend, and headless use.">
+<meta property="og:description" content="API reference for nsh-graph: GraphView props, layouts, GraphController, theme tokens, communities, Amazon Neptune, Rust backend, and headless use.">
 <meta property="og:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docs · nsh-graph">
-<meta name="twitter:description" content="API reference for nsh-graph: GraphView props, GraphController, layouts, communities, Amazon Neptune, Rust backend, and headless use.">
+<meta name="twitter:description" content="API reference for nsh-graph: GraphView props, layouts, GraphController, theme tokens, communities, Amazon Neptune, Rust backend, and headless use.">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-graph/assets/og.png">
 <meta name="twitter:image:alt" content="nsh-graph running an interactive force-directed network graph with color-coded categories and a legend">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 9L23 12L14 24Z' stroke='%23898781' stroke-width='2' fill='none'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%232a78d6'/%3E%3Ccircle cx='23' cy='12' r='5' fill='%23eb6834'/%3E%3Ccircle cx='14' cy='24' r='5' fill='%231baf7a'/%3E%3C/svg%3E">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "nsh-graph Reference Documentation",
-  "description": "Complete documentation and API reference for nsh-graph: GraphView props, GraphController, layouts, communities, GraphLegend, GraphTooltip, Amazon Neptune, Rust backend, and headless use.",
+  "description": "API reference and guide for nsh-graph: GraphView props, layouts, GraphController, theme tokens, localization, communities, Amazon Neptune, Rust backend, and headless use.",
   "url": "https://nativeshellcloud.github.io/nsh-graph/docs/",
   "image": "https://nativeshellcloud.github.io/nsh-graph/assets/og.png",
   "about": {
@@ -304,6 +304,7 @@
         <a href="#interaction">Interaction &amp; keyboard</a>
         <a href="#controller">Controller</a>
         <a href="#components">Legend &amp; Tooltip</a>
+        <a href="#theming">Theming &amp; localization</a>
         <a href="#communities">Communities</a>
       </div>
       <div class="toc-group">
@@ -328,6 +329,7 @@
           <a href="#interaction">Interaction</a>
           <a href="#controller">Controller</a>
           <a href="#components">Legend &amp; Tooltip</a>
+          <a href="#theming">Theming &amp; localization</a>
           <a href="#communities">Communities</a>
           <a href="#neptune">Amazon Neptune</a>
           <a href="#rust-backend">Rust backend</a>
@@ -340,7 +342,7 @@
         <div class="eyebrow">Documentation · v0.8.0 · Native Shell 0.11+</div>
         <h1>nsh-graph Reference</h1>
         <p class="lede">
-          Interactive network graphs on Native Shell's native <code>&lt;Canvas&gt;</code>, with a zero-dependency TypeScript engine and an opt-in Rust backend for large graphs.
+          Interactive network graphs on Native Shell's <code>&lt;Canvas&gt;</code>, with a zero-dependency TypeScript engine and an opt-in Rust backend for large graphs.
         </p>
         <div class="quick-links">
           <a class="pill" href="../demo/">Live demo →</a>
@@ -457,9 +459,9 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
 
         <h3>Incremental updates &amp; large graphs</h3>
         <ul class="list">
-          <li><b><code>mergeGraphData(current, incoming)</code></b> unions nodes and edges by id (preserving existing node fields when merging partial stand-ins) so expanding neighborhoods never jumps the layout.</li>
-          <li><b>Chunked async loading:</b> Past 8,000 nodes + edges, <code>GraphView</code> automatically loads data in slices via <code>GraphEngine.setDataAsync</code> so the app stays responsive. The largest grid measured had 322,096 nodes + links with the Rust backend, and 96,840 in TypeScript.</li>
-          <li><b>Updates at any time:</b> New data may arrive while a layout animates or a node is being dragged: both go on, and a drag ends early only when its node is gone.</li>
+          <li><b><code>mergeGraphData(current, incoming)</code>:</b> Unions nodes and edges by <code>id</code> (preserving existing node fields when merging partial stand-ins), so expanding neighborhoods updates the layout in place.</li>
+          <li><b>Chunked async loading:</b> Beyond 8,000 combined nodes and edges, <code>GraphView</code> loads data in slices via <code>GraphEngine.setDataAsync</code> so the UI stays responsive. The largest grid benchmarked had 322,096 nodes and edges with the Rust backend, and 96,840 in TypeScript.</li>
+          <li><b>Mid-interaction updates:</b> New data can arrive while a layout is animating or a node is being dragged; both continue uninterrupted unless the dragged node is removed.</li>
           <li><b>Color-blind-safe palette:</b> Eight fixed hues are assigned in first-seen order and never recycled. Categories past the eighth share a neutral gray, and removing a category never shifts other colors.</li>
         </ul>
         <div class="palette-grid" aria-label="Categorical palette">
@@ -481,29 +483,29 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
           <table>
             <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
             <tbody>
-              <tr><td><code>data</code></td><td><em>required</em></td><td><code>GraphDataInput</code> (<code>{ nodes, edges }</code>). Changes are diffed by id.</td></tr>
-              <tr><td><code>controller</code></td><td>—</td><td>Imperative &amp; reactive handle from <code>createGraphController()</code>.</td></tr>
-              <tr><td><code>layout</code></td><td><code>"force"</code></td><td><code>"force"</code>, <code>"hierarchical"</code>, <code>"circular"</code>, or <code>"grid"</code>. Switching tweens node positions.</td></tr>
-              <tr><td><code>force</code></td><td>see below</td><td>Partial <code>ForceConfig</code> tuning links, charge, gravity, groups, and cooling. A setting left out has its default.</td></tr>
+              <tr><td><code>data</code></td><td><em>required</em></td><td><code>GraphDataInput</code> (<code>{ nodes, edges }</code>). Changes are diffed by <code>id</code>.</td></tr>
+              <tr><td><code>controller</code></td><td>—</td><td>Imperative and reactive handle returned by <code>createGraphController()</code>.</td></tr>
+              <tr><td><code>layout</code></td><td><code>"force"</code></td><td><code>"force"</code>, <code>"hierarchical"</code>, <code>"circular"</code>, or <code>"grid"</code>. Switching layouts animates node positions.</td></tr>
+              <tr><td><code>force</code></td><td>see below</td><td>Partial <code>ForceConfig</code> for links, charge, gravity, groups, and cooling. Omitted fields use their defaults.</td></tr>
               <tr><td><code>hierarchical</code></td><td>see below</td><td>Partial <code>HierarchicalConfig</code> (<code>direction</code>, <code>layerGap</code>, <code>nodeGap</code>).</td></tr>
               <tr><td><code>nodeSizing</code></td><td>degree, 14–30</td><td><code>{ kind: "fixed", radius }</code> or <code>{ kind: "degree", min, max }</code>.</td></tr>
               <tr><td><code>colorBy</code></td><td><code>"category"</code></td><td><code>"category"</code> or <code>"group"</code>.</td></tr>
-              <tr><td><code>labelMode</code></td><td><code>"auto"</code></td><td><code>"auto"</code> (collision-culled + hub captions), <code>"always"</code>, or <code>"never"</code>.</td></tr>
+              <tr><td><code>labelMode</code></td><td><code>"auto"</code></td><td><code>"auto"</code> (collision-culled with hub captions), <code>"always"</code>, or <code>"never"</code>.</td></tr>
               <tr><td><code>arrows</code></td><td><code>true</code></td><td>Draw directional arrowheads on edges.</td></tr>
               <tr><td><code>edgeLabels</code></td><td><code>false</code></td><td>Draw edge captions along edges.</td></tr>
               <tr><td><code>groupHulls</code></td><td><code>false</code></td><td>Draw translucent convex hulls around each <code>group</code>.</td></tr>
               <tr><td><code>stickyDrag</code></td><td><code>false</code></td><td>Keep nodes pinned after the user drags them.</td></tr>
               <tr><td><code>multiSelect</code></td><td><code>true</code></td><td>Enable Shift/Ctrl/⌘-click, Shift-drag box selection, Shift + arrows, and Ctrl/⌘ + A.</td></tr>
               <tr><td><code>minZoom</code> / <code>maxZoom</code></td><td><code>0.05</code> / <code>6</code></td><td>Viewport zoom bounds.</td></tr>
-              <tr><td><code>reduceMotion</code></td><td>system</td><td>When <code>true</code>, settles force layout without frame-by-frame animation, reporting progress periodically.</td></tr>
-              <tr><td><code>colors</code></td><td>theme</td><td>Override any of <code>background</code>, <code>text</code>, <code>surface</code>, <code>edge</code>, <code>edgeHighlight</code>, <code>edgeText</code>, <code>selection</code>, <code>palette</code>, <code>other</code>.</td></tr>
-              <tr><td><code>fontFamily</code></td><td><code>"system-ui"</code></td><td>Canvas caption font family.</td></tr>
-              <tr><td><code>tooltips</code></td><td><code>true</code></td><td>Show hover card beside pointer over nodes, edges, groups, or bundles (desktop &amp; web).</td></tr>
+              <tr><td><code>reduceMotion</code></td><td>system</td><td>When <code>true</code>, settles the force layout without frame-by-frame animation and reports progress periodically.</td></tr>
+              <tr><td><code>colors</code></td><td>theme</td><td>Override any color key: <code>background</code>, <code>text</code>, <code>surface</code>, <code>edge</code>, <code>edgeHighlight</code>, <code>edgeText</code>, <code>selection</code>, <code>palette</code>, or <code>other</code>.</td></tr>
+              <tr><td><code>fontFamily</code></td><td>theme <code>font-sans</code> or <code>"system-ui"</code></td><td>Canvas caption font family.</td></tr>
+              <tr><td><code>tooltips</code></td><td><code>true</code></td><td>Show a hover card beside the pointer over nodes, edges, groups, or bundles (desktop and web).</td></tr>
               <tr><td><code>tooltip</code></td><td>—</td><td><code>(target) =&gt; JSX.Element | null</code> custom tooltip renderer; return <code>&lt;GraphTooltip&gt;</code> to match built-in styling.</td></tr>
               <tr><td><code>onSelectionChange</code></td><td>—</td><td>Fires with <code>Selection</code>: <code>{ kind: "node", node, nodes }</code>, <code>{ kind: "edge", edge }</code>, <code>{ kind: "group", group }</code>, <code>{ kind: "bundle", edges }</code>, or <code>null</code>.</td></tr>
               <tr><td><code>onNodeActivate</code></td><td>—</td><td>Fires on double-tap, double-click, or <kbd>Enter</kbd> on a node.</td></tr>
-              <tr><td><code>onGroupToggle</code></td><td>—</td><td><code>(group, collapsed) =&gt; void</code> when a community is collapsed or expanded.</td></tr>
-              <tr><td><code>onHover</code></td><td>—</td><td>Fires with <code>HitTarget</code> as the pointer moves (desktop &amp; web).</td></tr>
+              <tr><td><code>onGroupToggle</code></td><td>—</td><td><code>(group, collapsed) =&gt; void</code>. Fires when a community is collapsed or expanded.</td></tr>
+              <tr><td><code>onHover</code></td><td>—</td><td>Fires with <code>HitTarget</code> as the pointer moves (desktop and web).</td></tr>
               <tr><td><code>onContextMenu</code></td><td>—</td><td><code>(target, { position, pagePosition }) =&gt; void</code> for opening context menus (e.g. <code>Menu.popup</code> from <code>nsh/desktop</code>).</td></tr>
               <tr><td><code>style</code>, <code>class</code>, <code>testID</code>, <code>accessibilityLabel</code></td><td>—</td><td>Standard NSH container props.</td></tr>
             </tbody>
@@ -515,19 +517,19 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
       <section class="doc-sec" id="layouts">
         <h2>Layouts &amp; forces</h2>
         <p>
-          <code>nsh-graph</code> supports four built-in layouts. Switching <code>layout</code> smoothly animates nodes to their new coordinates.
+          <code>nsh-graph</code> includes four built-in layouts. Changing <code>layout</code> animates nodes to their new coordinates.
         </p>
         <ul class="list">
-          <li><b><code>"force"</code>:</b> d3-force style simulation with typed-array Barnes–Hut repulsion, collision grid, link springs, center gravity, and optional community clustering.</li>
+          <li><b><code>"force"</code>:</b> d3-force-style simulation with typed-array Barnes–Hut repulsion, collision grid, link springs, center gravity, and optional community clustering.</li>
           <li><b><code>"hierarchical"</code>:</b> Cycle-safe layered DAG layout supporting four directions (<code>"down"</code>, <code>"up"</code>, <code>"right"</code>, <code>"left"</code>).</li>
-          <li><b><code>"circular"</code>:</b> Places nodes around a ring ordered by group/category so communities stay adjacent.</li>
-          <li><b><code>"grid"</code>:</b> Deterministic rows and columns — instant even for thousands of nodes.</li>
+          <li><b><code>"circular"</code>:</b> Places nodes around a ring ordered by group or category so communities stay adjacent.</li>
+          <li><b><code>"grid"</code>:</b> Deterministic rows and columns; computes immediately even for thousands of nodes.</li>
         </ul>
 
         <h3>ForceConfig defaults</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr><td><code>linkDistance</code></td><td><code>90</code></td><td>Target spring length in points.</td></tr>
               <tr><td><code>charge</code></td><td><code>-320</code></td><td>Many-body force strength (negative repels).</td></tr>
@@ -546,7 +548,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
         <h3>HierarchicalConfig defaults</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+            <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
             <tbody>
               <tr><td><code>direction</code></td><td><code>"down"</code></td><td><code>"down"</code>, <code>"up"</code>, <code>"right"</code>, or <code>"left"</code>.</td></tr>
               <tr><td><code>layerGap</code></td><td><code>110</code></td><td>Distance between consecutive layers, in points.</td></tr>
@@ -560,19 +562,19 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
       <section class="doc-sec" id="interaction">
         <h2>Interaction &amp; keyboard</h2>
         <p>
-          Pointer input uses NSH's responder system, so dragging inside a scroll view stays captured by the graph. Desktop and web extras add wheel zoom, trackpad pinch, hover highlights, tooltips, context menus, and full keyboard navigation.
+          Pointer input uses NSH's responder system, keeping drags inside a scroll view captured by the graph. Desktop and web add wheel zoom, trackpad pinch, hover highlights, tooltips, context menus, and keyboard navigation.
         </p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
             <tbody>
               <tr><td>Drag background / two-finger scroll</td><td>Pan viewport</td></tr>
-              <tr><td>Mouse wheel / Ctrl+scroll / pinch</td><td>Zoom around cursor or gesture midpoint</td></tr>
+              <tr><td>Mouse wheel / Ctrl + scroll / pinch</td><td>Zoom around cursor or gesture midpoint</td></tr>
               <tr><td>Drag node</td><td>Move node (or all selected nodes when dragging one of a multi-selection)</td></tr>
               <tr><td>Tap / click</td><td>Select node, edge, super node, or edge bundle; tap background to clear</td></tr>
               <tr><td><kbd>Shift</kbd> / <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + click</td><td>Add or toggle a node in multi-selection</td></tr>
               <tr><td><kbd>Shift</kbd> + drag background</td><td>Box-select all nodes inside the rectangle</td></tr>
-              <tr><td>Double-tap / <kbd>Enter</kbd></td><td>Activate node (<code>onNodeActivate</code>) or expand collapsed group</td></tr>
+              <tr><td>Double-tap / double-click / <kbd>Enter</kbd></td><td>Activate node (<code>onNodeActivate</code>) or expand collapsed group</td></tr>
               <tr><td>Right-click</td><td>Fire <code>onContextMenu(target, { position, pagePosition })</code></td></tr>
               <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Walk to the nearest neighbor in that direction (<kbd>Shift</kbd> adds to selection)</td></tr>
               <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Zoom in, zoom out, or fit the graph to view</td></tr>
@@ -591,7 +593,7 @@ nsh add github:NativeShellCloud/nsh-graph <span class="c"># or directly from Git
           Create a handle with <code>createGraphController()</code> and pass it to <code>&lt;GraphView controller={graph} /&gt;</code>. Its reactive properties are NSH signals, so reading them in JSX or <code>effect()</code> tracks changes automatically. Calls that change the view while a large graph is still loading are queued and run once it is ready.
         </p>
         <p>
-          An event handler can change the view's props and call the controller right after: the controller applies the new props first, so <code>data.set(saved.data); graph.setPositions(saved.positions)</code> places the new nodes.
+          An event handler can update view props and call the controller immediately afterward: the controller flushes pending prop updates first, so <code>data.set(saved.data); graph.setPositions(saved.positions)</code> positions the newly loaded nodes.
         </p>
         <div class="code-wrap">
           <pre><code><span class="k">const</span> graph = <span class="t">createGraphController</span>();
@@ -624,7 +626,7 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
           <button class="copy-btn" type="button">Copy</button>
         </div>
         <p class="muted">
-          <code>toImage(options?)</code> waits if a large graph is still loading and automatically scales down graphs larger than <code>maxSize</code> (default <code>8192</code> px per side) or <code>maxPixels</code> (total area; default 64 Mpx, 16 Mpx on the mobile web) instead of failing.
+          <code>toImage(options?)</code> waits if a large graph is still loading and scales down outputs exceeding <code>maxSize</code> (default <code>8192</code> px per side) or <code>maxPixels</code> (total area; default 64 Mpx, 16 Mpx on mobile web) instead of failing.
         </p>
       </section>
 
@@ -645,7 +647,7 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
               <tr><td><code>counts</code></td><td><code>true</code></td><td>Display node counts beside each swatch.</td></tr>
               <tr><td><code>direction</code></td><td><code>"row"</code></td><td><code>"row"</code> (wrapping) or <code>"column"</code>.</td></tr>
               <tr><td><code>style</code>, <code>class</code></td><td>—</td><td>Container styling.</td></tr>
-              <tr><td><code>itemStyle</code>, <code>swatchStyle</code>, <code>labelStyle</code>, <code>countStyle</code></td><td>—</td><td>Styling of each part, each with a <code>…Class</code> twin.</td></tr>
+              <tr><td><code>itemStyle</code>, <code>swatchStyle</code>, <code>labelStyle</code>, <code>countStyle</code></td><td>—</td><td>Per-part inline styles; each also accepts a matching <code>*Class</code> prop (<code>itemClass</code>, <code>swatchClass</code>, <code>labelClass</code>, <code>countClass</code>).</td></tr>
             </tbody>
           </table>
         </div>
@@ -670,10 +672,21 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
 /&gt;</code></pre>
           <button class="copy-btn" type="button">Copy</button>
         </div>
+      </section>
 
-        <h3>Theme tokens &amp; words</h3>
+      <!-- THEMING & LOCALIZATION -->
+      <section class="doc-sec" id="theming">
+        <h2>Theme tokens &amp; localization</h2>
         <p>
-          Every look is a token of the app's theme, resolved as <a href="https://ui.nsh.dev">NSH UI</a> does: <code>graph-background</code>, <code>graph-foreground</code>, <code>graph-edge</code>, <code>graph-edge-active</code>, <code>graph-edge-foreground</code>, <code>graph-selection</code>, <code>graph-1</code> … <code>graph-8</code> and <code>graph-other</code>, else the semantic token each derives from. The tooltip reads <code>popover-*</code> and the focus ring <code>ring-*</code>. NSH UI itself is not required. <code>setGraphLabels</code> translates the components' own words. The <a href="https://github.com/NativeShellCloud/nsh-graph#theme">README</a> lists every token and its default.
+          <code>GraphView</code>, <code>GraphLegend</code>, and <code>GraphTooltip</code> resolve their visual styling from the app's theme (<code>nsh.json</code> <code>"theme"</code> or <code>setTheme</code>), using the same token resolution order as <a href="https://ui.nsh.dev">NSH UI</a>: a <code>graph-*</code> token when defined, then its semantic fallback token, and finally a built-in default. NSH UI itself is not required, and explicit props (<code>colors</code>, <code>fontFamily</code>) override theme tokens.
+        </p>
+        <ul class="list">
+          <li><b>Graph colors:</b> <code>graph-background</code>, <code>graph-foreground</code>, <code>graph-edge</code>, <code>graph-edge-active</code>, <code>graph-edge-foreground</code>, <code>graph-selection</code>, <code>graph-1</code>–<code>graph-8</code>, and <code>graph-other</code>.</li>
+          <li><b>Overlays &amp; focus:</b> Tooltips read <code>popover-*</code> tokens (<code>popover</code>, <code>popover-foreground</code>, <code>popover-border</code>, <code>popover-radius</code>, <code>popover-shadow</code>, <code>spacing</code>), keyboard focus rings read <code>ring</code>, <code>ring-width</code>, and <code>ring-opacity</code>, and legend toggles respect <code>touch-target</code>.</li>
+          <li><b>Localization:</b> Built-in strings for tooltips, legends, and screen-reader labels default to English. Call <code>setGraphLabels</code> with a partial <code>GraphLabels</code> object—or a reactive function reading a locale signal—to translate them.</li>
+        </ul>
+        <p class="muted">
+          See the <a href="https://github.com/NativeShellCloud/nsh-graph#theme">README theme &amp; labels reference</a> for every token's fallback chain and default value.
         </p>
       </section>
 
@@ -684,9 +697,9 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
           Nodes sharing a <code>group</code> value form a community. Calling <code>graph.collapseGroup(id)</code> replaces the community with a single double-ringed super node displaying its member count inside and its label underneath.
         </p>
         <ul class="list">
-          <li><b>Bundled edges:</b> Edges crossing between a collapsed group and another node or group merge into one thick edge per direction, captioned <code>×N</code> even when <code>edgeLabels</code> is off. Internal edges are hidden.</li>
+          <li><b>Bundled edges:</b> Edges between a collapsed group and any external node or group merge into one thicker edge per direction, captioned <code>×N</code> even when <code>edgeLabels</code> is off. Internal edges are hidden.</li>
           <li><b>Positions preserved:</b> A super node spawns at its members' centroid. Dragging it moves the whole community; expanding it (via double-tap, <kbd>Enter</kbd>, or <code>expandGroup</code>) restores every member around the new position.</li>
-          <li><b>Non-destructive inspection:</b> <code>node</code>, <code>degree</code>, <code>neighbors</code>, <code>edgesOf</code>, and <code>legend()</code> continue reflecting the full graph.</li>
+          <li><b>Non-destructive inspection:</b> <code>node</code>, <code>degree</code>, <code>neighbors</code>, <code>edgesOf</code>, and <code>legend()</code> continue to reflect the full graph.</li>
           <li><b>Selection:</b> Selecting a super node emits <code>{ kind: "group", group }</code>; selecting a bundled edge emits <code>{ kind: "bundle", edges }</code>. Already-selected members remain selected while collapsed.</li>
         </ul>
       </section>
@@ -735,8 +748,8 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
         <ul class="list">
           <li><b>Query methods:</b> <code>openCypher(query, parameters?)</code> (uses <code>/openCypher</code>, or <code>/queries</code> with <code>kind: "analytics"</code>), <code>gremlin(query)</code> (untyped GraphSON 3), <code>neighbors(id, limit = 100)</code>, plus raw <code>openCypherJson</code> / <code>gremlinJson</code>.</li>
           <li><b>Result parsing:</b> <code>fromOpenCypher</code> finds nodes and relationships anywhere in rows, lists, maps, or paths. <code>fromGremlin</code> parses GraphSON 1, 2, and 3 (vertices, edges, paths, and <code>elementMap()</code>) and splits Neptune multi-labels (<code>a::b</code>).</li>
-          <li><b>Mapping options:</b> Defaults to first label as <code>category</code>, first of <code>caption</code>/<code>name</code>/<code>title</code>/<code>code</code> as <code>caption</code>, and relationship type as edge caption. Customize via <code>NeptuneMapping</code> (<code>caption</code>, <code>category</code>, <code>group</code>, <code>edgeCaption</code>, <code>endpoints</code>).</li>
-          <li><b>Errors:</b> Failed requests throw <code>NeptuneError</code> containing HTTP status, Neptune error code, and message.</li>
+          <li><b>Mapping options:</b> Defaults to the first label as <code>category</code>, the first present property among <code>caption</code>, <code>name</code>, <code>title</code>, or <code>code</code> as <code>caption</code>, and the relationship type as the edge caption. Customize via <code>NeptuneMapping</code> (<code>caption</code>, <code>category</code>, <code>group</code>, <code>edgeCaption</code>, <code>endpoints</code>).</li>
+          <li><b>Errors:</b> Failed requests throw <code>NeptuneError</code> containing the HTTP status, Neptune error code, and message.</li>
         </ul>
         <div class="callout warn">
           <p><strong>Security note:</strong> Never embed long-term AWS credentials in a client app. Use short-lived temporary credentials scoped to Neptune queries, or point <code>endpoint</code> at a backend proxy inside your VPC.</p>
@@ -757,7 +770,7 @@ graph.<span class="t">isCollapsed</span>(id);  graph.<span class="t">group</span
           <button class="copy-btn" type="button">Copy</button>
         </div>
         <p class="muted">
-          Packages installed from crates.io or Git compile optimized. If you link a local checkout with <code>nsh add --path</code>, optimize the crate in your app's <code>.cargo/config.toml</code>:
+          Packages installed from crates.io or Git compile with optimizations enabled. If you link a local checkout with <code>nsh add --path</code>, enable optimizations for the crate in your app's <code>.cargo/config.toml</code>:
         </p>
         <div class="code-wrap">
           <pre><code>[profile.dev.package.nsh-graph]
@@ -782,7 +795,7 @@ opt-level = 3</code></pre>
       <section class="doc-sec" id="headless">
         <h2>Headless use</h2>
         <p>
-          Import from <code>"nsh-graph/core"</code> for the runtime-agnostic core (engine, layout algorithms, renderer, palette, and Neptune parsers) with zero <code>"nsh"</code> imports—ready for Node, Bun, Deno, Web Workers, tests, or any standalone Canvas 2D context:
+          Import from <code>"nsh-graph/core"</code> to use the runtime-agnostic core (engine, layout algorithms, renderer, palette, and Neptune parsers) with zero <code>"nsh"</code> imports—suitable for Node, Bun, Deno, Web Workers, tests, or any standalone Canvas 2D context:
         </p>
         <div class="code-wrap">
           <pre><code><span class="k">import</span> {
@@ -804,13 +817,13 @@ opt-level = 3</code></pre>
       <section class="doc-sec" id="performance">
         <h2>Performance &amp; architecture</h2>
         <p>
-          Every native NSH platform executes TSX on QuickJS. <code>nsh-graph</code> is designed around interpreter realities:
+          Every native NSH platform executes TSX on QuickJS. <code>nsh-graph</code> is built around interpreter constraints:
         </p>
         <ul class="list">
           <li><b>Zero-allocation ticks:</b> The Barnes–Hut quadtree and collision grid reuse flat typed arrays and traverse precomputed links instead of allocating objects or recursion stacks.</li>
-          <li><b>Batched painting:</b> Nodes and edges are grouped by state and color; arrows, separator rings, and captions drop gracefully when zoomed out, capping placed captions at 300 per frame.</li>
-          <li><b>Responsive gestures:</b> Expensive ticks pause while actively panning or zooming so touch and mouse input stay locked to the display refresh rate.</li>
-          <li><b>Idle-zero loop:</b> The <code>requestAnimationFrame</code> loop stops completely once the layout settles and only wakes on input or data changes.</li>
+          <li><b>Batched painting:</b> Nodes and edges are grouped by state and color; arrows, separator rings, and captions are omitted when zoomed out, capping placed captions at 300 per frame.</li>
+          <li><b>Gesture priority:</b> Expensive ticks pause during active panning or zooming so touch and mouse input stay at the display refresh rate.</li>
+          <li><b>Idle loop shutdown:</b> The <code>requestAnimationFrame</code> loop stops once the layout settles and wakes only on input or data changes.</li>
         </ul>
         <p class="muted">
           See <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/docs/comparison.md">docs/comparison.md</a> for full methodology, quality metrics, and head-to-head benchmarks against d3-force, ForceAtlas2, AntV G6, and WebCola.
@@ -824,7 +837,7 @@ opt-level = 3</code></pre>
 <footer>
   <div class="wrap">
     <span>nsh-graph · <a href="https://github.com/NativeShellCloud/nsh-graph/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
-    <span><a href="../">Home</a> · <a href="../demo/">Demo</a> · <a href="../gallery/">Gallery</a> · <a href="https://github.com/NativeShellCloud/nsh-graph">GitHub</a></span>
+    <span><a href="../">Overview</a> · <a href="../demo/">Demo</a> · <a href="../gallery/">Gallery</a> · <a href="https://github.com/NativeShellCloud/nsh-graph">GitHub</a></span>
   </div>
 </footer>
 
@@ -851,7 +864,7 @@ opt-level = 3</code></pre>
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copy ?? btn.parentElement.querySelector("code")?.textContent ?? "";
       try { await copyText(text); btn.textContent = "Copied"; }
-      catch { btn.textContent = "Failed"; }
+      catch { btn.textContent = "Copy failed"; }
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     });
   });
